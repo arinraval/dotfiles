@@ -405,7 +405,7 @@ PanelWindow {
 
                         cursorShape: entry.dragging
                             ? Qt.ClosedHandCursor
-                            : Qt.ArrowCursor
+                            : Qt.PointingHandCursor
 
                         property point pressPoint: Qt.point(0, 0)
 
