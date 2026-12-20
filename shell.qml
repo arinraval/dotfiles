@@ -8,6 +8,7 @@ import qs.src.applets
 import qs.src.components
 
 ShellRoot {
+    Desktop {}
     OSD {
         screen: bar.screen
     }

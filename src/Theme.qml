@@ -180,4 +180,11 @@ Singleton {
     property color switcherBackground: popupBackground
     property color switcherSelectedColor: surface
     property color switcherSelectedBorder: accent
+
+    // Desktop
+    property int desktopIconSize: 48
+    property int desktopCellWidth: 108
+    property int desktopCellHeight: 104
+    property int desktopMargin: 16
+    property color desktopSelectionColor: Qt.alpha(accent, 0.24)
 }
