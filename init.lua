@@ -169,7 +169,7 @@ local file_types = {
 	["text/csv"] = "CSV document",
 	["text/markdown"] = "Markdown document",
 	["text/x-markdown"] = "Markdown document",
-	
+
 	-- Shell scripts
 	["text/x-shellscript"] = "Shell script",
 	["application/x-sh"] = "Shell script",
@@ -260,7 +260,6 @@ local file_types = {
 
 	-- Configurations
 	["text/x-toml"] = "TOML configuration",
-	
 }
 
 -- Extension-based file types
@@ -759,3 +758,73 @@ keys.enter = open_action
 keys.l = open_action
 keys.right = open_action
 xplr.config.general.initial_layout = "no_help_no_selection"
+
+xplr.fn.custom.convert_files = function(app)
+	local ext = app.input_buffer
+	if not ext or ext == "" then
+		return { "PopMode" }
+	end
+	ext = ext:gsub("^%.", ""):lower()
+
+	local targets = {}
+	for _, node in ipairs(app.selection) do
+		table.insert(targets, node.absolute_path)
+	end
+	if #targets == 0 and app.focused_node then
+		table.insert(targets, app.focused_node.absolute_path)
+	end
+
+	if #targets == 0 then
+		return { { LogError = "No file selected or focused" }, "PopMode" }
+	end
+
+	local script = os.getenv("HOME") .. "/.config/xplr/convert.sh"
+	local args = { xplr.util.shell_escape(script), xplr.util.shell_escape(ext) }
+	for _, path in ipairs(targets) do
+		table.insert(args, xplr.util.shell_escape(path))
+	end
+
+	return {
+		{ BashExec0 = table.concat(args, " ") },
+		{ LogSuccess = "Converted " .. #targets .. " file(s) to ." .. ext },
+		"ClearSelection",
+		"ExplorePwdAsync",
+		"PopMode",
+	}
+end
+
+xplr.config.modes.custom.convert_prompt = {
+	name = "convert prompt",
+	prompt = "convert to ext ❯ ",
+	key_bindings = {
+		on_key = {
+			enter = {
+				help = "run conversion",
+				messages = { { CallLua = "custom.convert_files" } },
+			},
+			backspace = {
+				help = "delete last character",
+				messages = { "RemoveInputBufferLastCharacter" },
+			},
+			["ctrl-u"] = {
+				help = "clear input",
+				messages = { { SetInputBuffer = "" } },
+			},
+			esc = {
+				help = "cancel",
+				messages = { "PopMode" },
+			},
+		},
+		default = {
+			messages = { "UpdateInputBufferFromKey" },
+		},
+	},
+}
+
+xplr.config.modes.builtin.default.key_bindings.on_key["C"] = {
+	help = "convert selected files",
+	messages = {
+		{ SetInputBuffer = "" },
+		{ SwitchModeCustom = "convert_prompt" },
+	},
+}
