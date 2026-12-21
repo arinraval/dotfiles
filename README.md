@@ -26,6 +26,8 @@ Personal Lua configuration (`init.lua`) for [xplr](https://github.com/sayanariji
   - `pdfcraft` (optional PDF opener via `Shift+P`)
   - `renamer` (for bulk renaming via `Shift+R`)
   - `xdg-open` (fallback system opener)
+  - `magickx` (Media file conversions via `Shift+C`)
+  - LibreOffice (Document conversions via `Shift+C`)
 
 ## Installation
 ### 1. Install `xplr`
@@ -76,6 +78,7 @@ sudo pacman -S xplr
 | `Shift + S` | Open PDF in Sioyek |
 | `Shift + P` | Open PDF in PDFcraft |
 | `Shift + R` | Bulk rename files using Neovim |
+| `Shift + C` | Convert file type |
 
 All unmodified keybindings retain the default xplr behaviour.
 
