@@ -587,6 +587,18 @@ xplr.fn.custom.open_focused = function(app)
 	local path = node.absolute_path:lower()
 	local name = node.relative_path:lower()
 
+	-- Launch desktop applications
+	if name:match("%.desktop$") then
+		return {
+			{
+				BashExecSilently0 = [[
+                  target=$(realpath -e -- "${XPLR_FOCUS_PATH:?}") || exit 1
+                  setsid -f gio launch "$target" >/dev/null 2>&1
+              ]],
+			},
+		}
+	end
+
 	-- TXT -> Neovim
 	local text_extensions = {
 		txt = true,
@@ -643,13 +655,20 @@ xplr.fn.custom.open_focused = function(app)
 	return {
 		{
 			BashExecSilently0 = [[
-                setsid -f xdg-open "${XPLR_FOCUS_PATH:?}" \
-                    >/dev/null 2>&1
-            ]],
+              target=$(realpath -e -- "${XPLR_FOCUS_PATH:?}") || exit 1
+
+              case "$target" in
+                  *.desktop)
+                      setsid -f gio launch "$target" >/dev/null 2>&1
+                      ;;
+                  *)
+                      setsid -f xdg-open "$XPLR_FOCUS_PATH" >/dev/null 2>&1
+                      ;;
+              esac
+          ]],
 		},
 	}
 end
-
 -- KEYBINDINGS
 local keys = xplr.config.modes.builtin.default.key_bindings.on_key
 
