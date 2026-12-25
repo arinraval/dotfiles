@@ -828,3 +828,23 @@ xplr.config.modes.builtin.default.key_bindings.on_key["C"] = {
 		{ SwitchModeCustom = "convert_prompt" },
 	},
 }
+
+xplr.config.modes.builtin.default.key_bindings.on_key["x"] = {
+	help = "open",
+	messages = {
+		{
+			BashExecSilently0 = [===[
+        target=$(realpath -e -- "${XPLR_FOCUS_PATH:?}") || exit 1
+
+        case "$target" in
+          *.desktop)
+            gio launch "$target"
+            ;;
+          *)
+            xdg-open "$XPLR_FOCUS_PATH"
+            ;;
+        esac
+      ]===],
+		},
+	},
+}
