@@ -303,23 +303,68 @@ PanelWindow {
                     Component.onCompleted: desktop.scheduleLayout()
 
                     // Default icons
-                    property string iconSource: Quickshell.iconPath(
-                        fileIsDir ? "folder" : "text-x-generic",
-                        fileIsDir ? "folder" : "unknown"
-                    )
+                    property string resolvedPath: ""
+                    property string resolvedIcon: ""
 
-                    // Resolve MIME-based icons using GIO
+                    property string iconSource:
+                        resolvedIcon || Quickshell.iconPath(
+                            fileIsDir ? "folder" : "text-x-generic",
+                            fileIsDir ? "folder" : "unknown"
+                        )
+
+                    // Resolve symbolic links
                     Process {
-                        id: iconLookup
+                        id: resolveTarget
+
+                        command: [
+                            "realpath", "-e", "--", entry.filePath
+                        ]
+
+                        running: true
+
+                        stdout: StdioCollector {
+                            onStreamFinished: {
+                                const target = text.trim()
+
+                                if (!target)
+                                    return
+
+                                entry.resolvedPath = target
+
+                                if (target.endsWith(".desktop")) {
+                                    const filename = target.split("/").pop()
+
+                                    const app =
+                                        DesktopEntries.byId(filename)
+                                        || DesktopEntries.byId(
+                                            filename.slice(0, -8)
+                                        )
+
+                                    if (app?.icon) {
+                                        const icon = app.icon
+
+                                        entry.resolvedIcon = icon.startsWith("/")
+                                            ? "file://" + icon
+                                            : Quickshell.iconPath(icon, true)
+                                    }
+                                }
+
+                                if (!entry.resolvedIcon)
+                                    lookupTargetIcon.running = true
+                            }
+                        }
+                    }
+
+                    // Resolve ordinary files and directories
+                    Process {
+                        id: lookupTargetIcon
 
                         command: [
                             "gio", "info", "-a",
-                            "standard::icon", entry.filePath
+                            "standard::icon", entry.resolvedPath
                         ]
 
                         environment: ({ "LC_ALL": "C" })
-
-                        running: true
 
                         stdout: StdioCollector {
                             onStreamFinished: {
@@ -330,15 +375,13 @@ PanelWindow {
                                 if (!match)
                                     return
 
-                                const names = match[1].split(",")
-
-                                for (const name of names) {
-                                    const path = Quickshell.iconPath(
+                                for (const name of match[1].split(",")) {
+                                    const icon = Quickshell.iconPath(
                                         name.trim(), true
                                     )
 
-                                    if (path) {
-                                        entry.iconSource = path
+                                    if (icon) {
+                                        entry.resolvedIcon = icon
                                         return
                                     }
                                 }
