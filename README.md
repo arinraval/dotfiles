@@ -79,7 +79,6 @@ sudo pacman -S xplr
 | `Shift + P` | Open PDF in PDFcraft |
 | `Shift + R` | Bulk rename files using Neovim |
 | `Shift + C` | Convert file type |
-| `X`         | Open apps from application shortcuts |
 
 All unmodified keybindings retain the default xplr behaviour.
 
