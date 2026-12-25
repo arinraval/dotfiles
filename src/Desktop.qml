@@ -87,13 +87,24 @@ PanelWindow {
     }
 
     // Open the physical path rather than the symbolic link
-    function openEntry(path) {
-        Quickshell.execDetached([
-            "sh", "-c",
-            'realpath -ez -- "$1" | xargs -0 -r xdg-open',
-            "desktop-open", path
-        ])
-    }
+   function openEntry(path) {
+    Quickshell.execDetached([
+        "sh", "-c",
+        `
+        target=$(realpath -e -- "$1") || exit 1
+
+        case "$target" in
+            *.desktop)
+                gio launch "$target"
+                ;;
+            *)
+                xdg-open "$target"
+                ;;
+        esac
+        `,
+        "desktop-open", path
+    ])
+}
 
     function scheduleLayout() {
         Qt.callLater(desktop.rebuildLayout)
