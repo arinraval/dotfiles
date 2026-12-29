@@ -1,6 +1,10 @@
 -- Autostart programs hyprland will use
-local wallpaper = os.getenv("HOME") .. "/pictures/wallpaper.svg"
+local wallpalocal
+pipe = io.popen("xdg-user-dir PICTURES")
+local pictures = pipe:read("*l")
+pipe:close()
 
+local wallpaper = pictures .. "/wallpaper.png"
 hl.on("hyprland.start", function()
 	hl.exec_cmd("qs")
 	hl.exec_cmd("hyprpaper")
