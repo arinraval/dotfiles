@@ -1,5 +1,9 @@
 version = "1.0.1"
 local home = os.getenv("HOME")
+local uname = io.popen("uname -s 2>/dev/null")
+local platform = uname and uname:read("*l") or ""
+if uname then uname:close() end
+local is_macos = platform == "Darwin"
 
 package.path = home .. "/.config/xplr/plugins/?/init.lua;" .. home .. "/.config/xplr/plugins/?.lua;" .. package.path
 
@@ -256,7 +260,9 @@ local file_types = {
 
 	["image/svg+xml"] = "Scalable Vector Graphic",
 
-	["application/x-executable"] = "Linux executable",
+	["application/x-executable"] = "Executable",
+	["application/x-mach-binary"] = "Mach-O executable",
+	["application/x-mach-o"] = "Mach-O executable",
 
 	-- Configurations
 	["text/x-toml"] = "TOML configuration",
@@ -356,18 +362,22 @@ xplr.fn.custom.file_type = function(node)
 	return file_types[mime] or mime
 end
 
--- Resolve file owner UID to username
+-- Resolve UID via the system account database (including macOS Directory Services).
+-- Cache names so refreshing the file table does not spawn a process for each row.
 local owners = {}
 
-for line in io.lines("/etc/passwd") do
-	local name, uid = line:match("^([^:]+):[^:]*:(%d+):")
-	if name and uid then
-		owners[tonumber(uid)] = name
-	end
-end
-
 xplr.fn.custom.file_owner = function(node)
-	return owners[node.uid] or tostring(node.uid)
+    local uid = tonumber(node.uid)
+    if not uid or uid < 0 or uid % 1 ~= 0 then
+        return tostring(node.uid or "-")
+    end
+    if not owners[uid] then
+        local proc = io.popen(string.format("id -nu %.0f 2>/dev/null", uid))
+        local name = proc and proc:read("*l") or nil
+        if proc then proc:close() end
+        owners[uid] = (name and name ~= "") and name or tostring(uid)
+    end
+    return owners[uid]
 end
 
 -- Column headers
@@ -567,175 +577,167 @@ xplr.config.node_types.extension = extensions
 -- FILE OPENING
 -- ==========================================
 
-xplr.fn.custom.open_focused = function(app)
-	local node = app.focused_node
-
-	if not node then
-		return {}
-	end
-
-	-- Enter directories
-	if node.is_dir then
-		return { "Enter" }
-	end
-
-	-- Follow directory symlinks
-	if node.is_symlink and node.canonical and node.canonical.is_dir then
-		return { "FollowSymlink" }
-	end
-
-	local path = node.absolute_path:lower()
-	local name = node.relative_path:lower()
-
-	-- Launch desktop applications
-	if name:match("%.desktop$") then
-		return {
-			{
-				BashExecSilently0 = [[
-                  target=$(realpath -e -- "${XPLR_FOCUS_PATH:?}") || exit 1
-                  setsid -f gio launch "$target" >/dev/null 2>&1
-              ]],
-			},
-		}
-	end
-
-	-- TXT -> Neovim
-	local text_extensions = {
-		txt = true,
-		conf = true,
-		lua = true,
-		toml = true,
-		ini = true,
-		json = true,
-		jsonc = true,
-	}
-
-	local ext = name:match("%.([^.]+)$")
-
-	if ext and text_extensions[ext] then
-		return {
-			{
-				BashExec0 = [[
-                    nvim "${XPLR_FOCUS_PATH:?}"
-                ]],
-			},
-		}
-	end
-
-	-- PDF routing
-	if name:match("%.pdf$") then
-		-- Default: Zathura
-		local viewer = "zathura"
-
-		-- Textbooks, articles and research papers: Sioyek
-		if
-			name:find("textbook", 1, true)
-			or name:find("text-book", 1, true)
-			or name:find("article", 1, true)
-			or name:find("journal", 1, true)
-			or name:find("research-paper", 1, true)
-			or name:find("research_paper", 1, true)
-			or name:find("research paper", 1, true)
-			or path:find("/textbooks/", 1, true)
-			or path:find("/articles/", 1, true)
-			or path:find("/research-papers/", 1, true)
-			or name:find("paper", 1, true)
-		then
-			viewer = "sioyek"
-		end
-
-		return {
-			{
-				BashExecSilently0 = "setsid -f " .. viewer .. ' "${XPLR_FOCUS_PATH:?}" >/dev/null 2>&1',
-			},
-		}
-	end
-
-	-- All other files: system default application
-	return {
-		{
-			BashExecSilently0 = [[
-              target=$(realpath -e -- "${XPLR_FOCUS_PATH:?}") || exit 1
-
-              case "$target" in
-                  *.desktop)
-                      setsid -f gio launch "$target" >/dev/null 2>&1
-                      ;;
-                  *)
-                      setsid -f xdg-open "$XPLR_FOCUS_PATH" >/dev/null 2>&1
-                      ;;
-              esac
-          ]],
-		},
-	}
+-- Common native opener. Linux desktop entries are launchers; macOS uses open.
+local native_open
+if is_macos then
+    native_open = [[
+        open "${XPLR_FOCUS_PATH:?}"
+    ]]
+else
+    native_open = [[
+        target=$(realpath -e -- "${XPLR_FOCUS_PATH:?}") || exit 1
+        case "$target" in
+            *.[dD][eE][sS][kK][tT][oO][pP])
+                setsid -f gio launch "$target" >/dev/null 2>&1
+                ;;
+            *)
+                setsid -f xdg-open "$XPLR_FOCUS_PATH" >/dev/null 2>&1
+                ;;
+        esac
+    ]]
 end
--- KEYBINDINGS
-local keys = xplr.config.modes.builtin.default.key_bindings.on_key
 
--- Automatic opener
+-- Open a PDF with the selected viewer. On macOS, support app bundles as
+-- well as executables on PATH. Automatic routing falls back to native open.
+local function pdf_command(viewer, fallback)
+    local app_names = {
+        zathura = "Zathura",
+        sioyek = "Sioyek",
+        pdfcraft = "PdfCraft",
+    }
+    -- Only internal, fixed viewer names are passed to this function.
+    local command
+    if is_macos then
+        command = [[
+            if command -v ]] .. viewer .. [[ >/dev/null 2>&1; then
+                nohup ]] .. viewer .. [[ "${XPLR_FOCUS_PATH:?}" </dev/null >/dev/null 2>&1 &
+            elif open -a ]] .. xplr.util.shell_escape(app_names[viewer]) .. [[ "${XPLR_FOCUS_PATH:?}" 2>/dev/null; then
+                :
+            else
+        ]] .. (fallback and native_open or [[
+                printf '%s\n' "Requested PDF viewer is not installed." >&2
+                exit 1
+        ]]) .. [[
+            fi
+        ]]
+    else
+        command = [[
+            if command -v ]] .. viewer .. [[ >/dev/null 2>&1; then
+                setsid -f ]] .. viewer .. [[ "${XPLR_FOCUS_PATH:?}" >/dev/null 2>&1
+            else
+        ]] .. (fallback and native_open or [[
+                printf '%s\n' "Requested PDF viewer is not installed." >&2
+                exit 1
+        ]]) .. [[
+            fi
+        ]]
+    end
+    return command
+end
+
+xplr.fn.custom.open_focused = function(app)
+    local node = app.focused_node
+    if not node then return {} end
+
+    -- Enter directories and follow directory symlinks, as before.
+    if node.is_dir then return { "Enter" } end
+    if node.is_symlink and node.canonical and node.canonical.is_dir then
+        return { "FollowSymlink" }
+    end
+
+    local path = node.absolute_path:lower()
+    local name = node.relative_path:lower()
+    local extension = name:match("%.([^.]+)$")
+
+    local text_extensions = {
+        txt = true, conf = true, lua = true, toml = true,
+        ini = true, json = true, jsonc = true, luau = true,
+    }
+    if extension and text_extensions[extension] then
+        return { { BashExec0 = [[
+            if command -v nvim >/dev/null 2>&1; then
+                nvim "${XPLR_FOCUS_PATH:?}"
+            else
+                vi "${XPLR_FOCUS_PATH:?}"
+            fi
+        ]] } }
+    end
+
+    -- Preserve the existing automatic PDF routing.
+    if extension == "pdf" then
+        local viewer = "zathura"
+        if name:find("textbook", 1, true)
+            or name:find("text-book", 1, true)
+            or name:find("article", 1, true)
+            or name:find("journal", 1, true)
+            or name:find("research-paper", 1, true)
+            or name:find("research_paper", 1, true)
+            or name:find("research paper", 1, true)
+            or path:find("/textbooks/", 1, true)
+            or path:find("/articles/", 1, true)
+            or path:find("/research-papers/", 1, true)
+            or name:find("paper", 1, true)
+        then
+            viewer = "sioyek"
+        end
+        return { { BashExecSilently0 = pdf_command(viewer, true) } }
+    end
+
+    return { { BashExecSilently0 = native_open } }
+end
+
+local keys = xplr.config.modes.builtin.default.key_bindings.on_key
 local open_action = {
-	help = "open file / enter directory",
-	messages = {
-		{ CallLua = "custom.open_focused" },
-	},
+    help = "open file / enter directory",
+    messages = { { CallLua = "custom.open_focused" } },
 }
 
-keys.enter = open_action
-keys.l = open_action
-keys.right = open_action
-
--- MANUAL PDF OPENERS
+-- Manual PDF openers: case-insensitive without Bash 4's ${var,,}.
 local function pdf_opener(command, description)
-	return {
-		help = description,
-		messages = {
-			{
-				BashExecSilently0 = 'case "${XPLR_FOCUS_PATH,,}" in '
-					.. "*.pdf) setsid -f "
-					.. command
-					.. ' "${XPLR_FOCUS_PATH}" >/dev/null 2>&1 ;; '
-					.. "esac",
-			},
-		},
-	}
+    return {
+        help = description,
+        messages = {
+            { BashExecSilently0 = [[
+                case "${XPLR_FOCUS_PATH:?}" in
+                    *.[pP][dD][fF])
+            ]] .. pdf_command(command, false) .. [[
+                        ;;
+                esac
+            ]] },
+        },
+    }
 end
 
--- Shift+Z -> Zathura
 keys.Z = pdf_opener("zathura", "open PDF in Zathura")
-
--- Shift+S -> Sioyek
 keys.S = pdf_opener("sioyek", "open PDF in Sioyek")
-
--- Shift+P -> PdfCraft
 keys.P = pdf_opener("pdfcraft", "open PDF in PdfCraft")
 
--- Enter, l, and Right Arrow perform the same action
-local keys = xplr.config.modes.builtin.default.key_bindings.on_key
-
-local open_action = {
-	help = "open file / enter directory",
-	messages = {
-		{ CallLua = "custom.open_focused" },
-	},
-}
-xplr.config.modes.builtin.default.key_bindings.on_key["R"] = {
-	help = "bulk rename",
-	messages = {
-		{
-			BashExec0 = [===[
-                mapfile -d '' -t files < "${XPLR_PIPE_SELECTION_OUT:?}"
-
-                if ((${#files[@]} == 0)); then
-                    mapfile -d '' -t files < "${XPLR_PIPE_DIRECTORY_NODES_OUT:?}"
+-- Read NUL-delimited paths using Bash 3.2-compatible arrays and read.
+keys.R = {
+    help = "bulk rename",
+    messages = {
+        { BashExec0 = [===[
+            files=()
+            while IFS= read -r -d '' file; do
+                files+=("$file")
+            done < "${XPLR_PIPE_SELECTION_OUT:?}"
+            if (( ${#files[@]} == 0 )); then
+                while IFS= read -r -d '' file; do
+                    files+=("$file")
+                done < "${XPLR_PIPE_DIRECTORY_NODES_OUT:?}"
+            fi
+            if (( ${#files[@]} > 0 )); then
+                if ! command -v renamer >/dev/null 2>&1; then
+                    printf '%s\n' "Bulk rename requires your renamer utility." >&2
+                    exit 1
                 fi
-
-                if ((${#files[@]} > 0)); then
-                    renamer --editor nvim "${files[@]}"
-                fi
-            ]===],
-		},
-		"ExplorePwd",
-	},
+                editor=nvim
+                command -v nvim >/dev/null 2>&1 || editor=vi
+                renamer --editor "$editor" "${files[@]}"
+            fi
+        ]===] },
+        "ExplorePwd",
+    },
 }
 
 xplr.fn.custom.binary_size = function(node)
@@ -798,14 +800,13 @@ xplr.fn.custom.convert_files = function(app)
 	end
 
 	local script = os.getenv("HOME") .. "/.config/xplr/convert.sh"
-	local args = { xplr.util.shell_escape(script), xplr.util.shell_escape(ext) }
+	local args = { "bash", xplr.util.shell_escape(script), xplr.util.shell_escape(ext) }
 	for _, path in ipairs(targets) do
 		table.insert(args, xplr.util.shell_escape(path))
 	end
 
 	return {
 		{ BashExec0 = table.concat(args, " ") },
-		{ LogSuccess = "Converted " .. #targets .. " file(s) to ." .. ext },
 		"ClearSelection",
 		"ExplorePwdAsync",
 		"PopMode",
@@ -848,22 +849,7 @@ xplr.config.modes.builtin.default.key_bindings.on_key["C"] = {
 	},
 }
 
-xplr.config.modes.builtin.default.key_bindings.on_key["x"] = {
-	help = "open",
-	messages = {
-		{
-			BashExecSilently0 = [===[
-        target=$(realpath -e -- "${XPLR_FOCUS_PATH:?}") || exit 1
-
-        case "$target" in
-          *.desktop)
-            gio launch "$target"
-            ;;
-          *)
-            xdg-open "$XPLR_FOCUS_PATH"
-            ;;
-        esac
-      ]===],
-		},
-	},
+keys.x = {
+    help = "open with system default",
+    messages = { { BashExecSilently0 = native_open } },
 }
