@@ -17,7 +17,7 @@
     {
       "type": "host",
       "keyIcon": "󰌢",
-      "format": "MSI Crosshair 16 HX AI"
+      "format": "{name}"
     },
     {
       "type": "kernel",
@@ -47,7 +47,7 @@
     {
       "type": "cpu",
       "keyIcon": "",
-      "format": "Intel Core Ultra 7 255HX"
+      "format": "{name}"
     },
     {
       "type": "cpuusage",
@@ -58,14 +58,14 @@
       "keyIcon": "󰢮",
       "key": "GPU 1",
       "hideType": "integrated",
-      "format": "NVIDIA GeForce RTX 5070"
-    },
+      "format": "lua:local g = ...; local n = g.name:gsub(' Laptop GPU$', ''); local v = g.vendor; return n:sub(1, #v) == v and n or v .. ' ' .. n"
+    },  
     {
       "type": "gpu",
       "keyIcon": "󰢮",
       "key": "GPU 2",
       "hideType": "discrete",
-      "format": "Intel Graphics"
+      "format": "{name}"
     },
     {
       "type": "memory",
