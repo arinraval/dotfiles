@@ -1,0 +1,11 @@
+.backups/
+.install-*
+omniwm-config.d.luau
+
+# Automatically managed by OmniWM
+/shell/default/
+/shell/omniwm.d.luau
+/omniwm-config.d.luau
+
+# macOS metadata
+.DS_Store
