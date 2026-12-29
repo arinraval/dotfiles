@@ -46,7 +46,6 @@ Linux)
   link linux/hyprland hypr hyprland.lua
   link linux/quickshell quickshell shell.qml
   link linux/fastfetch fastfetch config.jsonc
-  link linux/i3 i3 config
   ;;
 Darwin)
   link macos/omniwm omniwm settings.luau
