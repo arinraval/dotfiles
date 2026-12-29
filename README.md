@@ -23,25 +23,6 @@ The macOS configurations are currently under development.
 
 ## Repository Structure
 
-```text
-dotfiles/
-├── linux/
-│   ├── fastfetch/
-│   ├── hyprland/
-│   └── quickshell/
-├── macos/
-│   ├── fastfetch/
-│   └── omniwm/
-│       └── shell/
-├── shared/
-│   ├── kitty/
-│   └── xplr/
-├── .gitignore
-├── install.sh
-├── LICENSE
-└── README.md
-```
-
 Platform-specific configurations are separated into `linux/` and `macos/`, while portable configurations are stored in `shared/`.
 
 ## Installation
