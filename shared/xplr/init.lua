@@ -60,6 +60,7 @@ local icons = {
 
 	-- Lua
 	lua = "",
+  luau = "",
 
 	-- QML
 	qml = "",
@@ -241,6 +242,7 @@ local file_types = {
 	["application/x-json"] = "Jupyter Notebook",
 	["text/html"] = "HTML file",
 	["text/x-lua"] = "Lua source",
+  ["text/x-luau"] = "Luau source"
 	["text/x-qml"] = "QML source",
 
 	-- Executables
@@ -331,6 +333,7 @@ local extension_types = {
 	npy = "NumPy array",
 	npz = "NumPy archive",
 	lua = "Lua source",
+  luau = "Luau source",
 	qml = "QML source",
 
 	-- Executables and downloads
