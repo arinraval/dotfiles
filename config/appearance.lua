@@ -107,7 +107,6 @@ hl.window_rule({
 hl.config({
 	dwindle = {
 		preserve_split = true, -- You probably want this
-		smart_split = true,
 		smart_resizing = true,
 		use_active_for_splits = true,
 		permanent_direction_override = false,
