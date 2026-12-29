@@ -2,7 +2,9 @@ version = "1.0.1"
 local home = os.getenv("HOME")
 local uname = io.popen("uname -s 2>/dev/null")
 local platform = uname and uname:read("*l") or ""
-if uname then uname:close() end
+if uname then
+	uname:close()
+end
 local is_macos = platform == "Darwin"
 
 package.path = home .. "/.config/xplr/plugins/?/init.lua;" .. home .. "/.config/xplr/plugins/?.lua;" .. package.path
@@ -60,7 +62,7 @@ local icons = {
 
 	-- Lua
 	lua = "",
-  luau = "",
+	luau = "",
 
 	-- QML
 	qml = "",
@@ -242,7 +244,7 @@ local file_types = {
 	["application/x-json"] = "Jupyter Notebook",
 	["text/html"] = "HTML file",
 	["text/x-lua"] = "Lua source",
-  ["text/x-luau"] = "Luau source"
+	["text/x-luau"] = "Luau source",
 	["text/x-qml"] = "QML source",
 
 	-- Executables
@@ -333,7 +335,7 @@ local extension_types = {
 	npy = "NumPy array",
 	npz = "NumPy archive",
 	lua = "Lua source",
-  luau = "Luau source",
+	luau = "Luau source",
 	qml = "QML source",
 
 	-- Executables and downloads
@@ -370,17 +372,19 @@ end
 local owners = {}
 
 xplr.fn.custom.file_owner = function(node)
-    local uid = tonumber(node.uid)
-    if not uid or uid < 0 or uid % 1 ~= 0 then
-        return tostring(node.uid or "-")
-    end
-    if not owners[uid] then
-        local proc = io.popen(string.format("id -nu %.0f 2>/dev/null", uid))
-        local name = proc and proc:read("*l") or nil
-        if proc then proc:close() end
-        owners[uid] = (name and name ~= "") and name or tostring(uid)
-    end
-    return owners[uid]
+	local uid = tonumber(node.uid)
+	if not uid or uid < 0 or uid % 1 ~= 0 then
+		return tostring(node.uid or "-")
+	end
+	if not owners[uid] then
+		local proc = io.popen(string.format("id -nu %.0f 2>/dev/null", uid))
+		local name = proc and proc:read("*l") or nil
+		if proc then
+			proc:close()
+		end
+		owners[uid] = (name and name ~= "") and name or tostring(uid)
+	end
+	return owners[uid]
 end
 
 -- Column headers
@@ -442,6 +446,7 @@ local colors = {
 
 	py = "LightGreen",
 	lua = "Blue",
+	luau = "Blue",
 	c = "Blue",
 	h = "Magenta",
 	cpp = "LightRed",
@@ -583,11 +588,11 @@ xplr.config.node_types.extension = extensions
 -- Common native opener. Linux desktop entries are launchers; macOS uses open.
 local native_open
 if is_macos then
-    native_open = [[
+	native_open = [[
         open "${XPLR_FOCUS_PATH:?}"
     ]]
 else
-    native_open = [[
+	native_open = [[
         target=$(realpath -e -- "${XPLR_FOCUS_PATH:?}") || exit 1
         case "$target" in
             *.[dD][eE][sS][kK][tT][oO][pP])
@@ -603,15 +608,15 @@ end
 -- Open a PDF with the selected viewer. On macOS, support app bundles as
 -- well as executables on PATH. Automatic routing falls back to native open.
 local function pdf_command(viewer, fallback)
-    local app_names = {
-        zathura = "Zathura",
-        sioyek = "Sioyek",
-        pdfcraft = "PdfCraft",
-    }
-    -- Only internal, fixed viewer names are passed to this function.
-    local command
-    if is_macos then
-        command = [[
+	local app_names = {
+		zathura = "Zathura",
+		sioyek = "Sioyek",
+		pdfcraft = "PdfCraft",
+	}
+	-- Only internal, fixed viewer names are passed to this function.
+	local command
+	if is_macos then
+		command = [[
             if command -v ]] .. viewer .. [[ >/dev/null 2>&1; then
                 nohup ]] .. viewer .. [[ "${XPLR_FOCUS_PATH:?}" </dev/null >/dev/null 2>&1 &
             elif open -a ]] .. xplr.util.shell_escape(app_names[viewer]) .. [[ "${XPLR_FOCUS_PATH:?}" 2>/dev/null; then
@@ -623,8 +628,8 @@ local function pdf_command(viewer, fallback)
         ]]) .. [[
             fi
         ]]
-    else
-        command = [[
+	else
+		command = [[
             if command -v ]] .. viewer .. [[ >/dev/null 2>&1; then
                 setsid -f ]] .. viewer .. [[ "${XPLR_FOCUS_PATH:?}" >/dev/null 2>&1
             else
@@ -634,81 +639,98 @@ local function pdf_command(viewer, fallback)
         ]]) .. [[
             fi
         ]]
-    end
-    return command
+	end
+	return command
 end
 
 xplr.fn.custom.open_focused = function(app)
-    local node = app.focused_node
-    if not node then return {} end
+	local node = app.focused_node
+	if not node then
+		return {}
+	end
 
-    -- Enter directories and follow directory symlinks, as before.
-    if node.is_dir then return { "Enter" } end
-    if node.is_symlink and node.canonical and node.canonical.is_dir then
-        return { "FollowSymlink" }
-    end
+	-- Enter directories and follow directory symlinks, as before.
+	if node.is_dir then
+		return { "Enter" }
+	end
+	if node.is_symlink and node.canonical and node.canonical.is_dir then
+		return { "FollowSymlink" }
+	end
 
-    local path = node.absolute_path:lower()
-    local name = node.relative_path:lower()
-    local extension = name:match("%.([^.]+)$")
+	local path = node.absolute_path:lower()
+	local name = node.relative_path:lower()
+	local extension = name:match("%.([^.]+)$")
 
-    local text_extensions = {
-        txt = true, conf = true, lua = true, toml = true,
-        ini = true, json = true, jsonc = true, luau = true,
-    }
-    if extension and text_extensions[extension] then
-        return { { BashExec0 = [[
+	local text_extensions = {
+		txt = true,
+		conf = true,
+		lua = true,
+		toml = true,
+		ini = true,
+		json = true,
+		jsonc = true,
+		luau = true,
+	}
+	if extension and text_extensions[extension] then
+		return {
+			{
+				BashExec0 = [[
             if command -v nvim >/dev/null 2>&1; then
                 nvim "${XPLR_FOCUS_PATH:?}"
             else
                 vi "${XPLR_FOCUS_PATH:?}"
             fi
-        ]] } }
-    end
+        ]],
+			},
+		}
+	end
 
-    -- Preserve the existing automatic PDF routing.
-    if extension == "pdf" then
-        local viewer = "zathura"
-        if name:find("textbook", 1, true)
-            or name:find("text-book", 1, true)
-            or name:find("article", 1, true)
-            or name:find("journal", 1, true)
-            or name:find("research-paper", 1, true)
-            or name:find("research_paper", 1, true)
-            or name:find("research paper", 1, true)
-            or path:find("/textbooks/", 1, true)
-            or path:find("/articles/", 1, true)
-            or path:find("/research-papers/", 1, true)
-            or name:find("paper", 1, true)
-        then
-            viewer = "sioyek"
-        end
-        return { { BashExecSilently0 = pdf_command(viewer, true) } }
-    end
+	-- Preserve the existing automatic PDF routing.
+	if extension == "pdf" then
+		local viewer = "zathura"
+		if
+			name:find("textbook", 1, true)
+			or name:find("text-book", 1, true)
+			or name:find("article", 1, true)
+			or name:find("journal", 1, true)
+			or name:find("research-paper", 1, true)
+			or name:find("research_paper", 1, true)
+			or name:find("research paper", 1, true)
+			or path:find("/textbooks/", 1, true)
+			or path:find("/articles/", 1, true)
+			or path:find("/research-papers/", 1, true)
+			or name:find("paper", 1, true)
+		then
+			viewer = "sioyek"
+		end
+		return { { BashExecSilently0 = pdf_command(viewer, true) } }
+	end
 
-    return { { BashExecSilently0 = native_open } }
+	return { { BashExecSilently0 = native_open } }
 end
 
 local keys = xplr.config.modes.builtin.default.key_bindings.on_key
 local open_action = {
-    help = "open file / enter directory",
-    messages = { { CallLua = "custom.open_focused" } },
+	help = "open file / enter directory",
+	messages = { { CallLua = "custom.open_focused" } },
 }
 
 -- Manual PDF openers: case-insensitive without Bash 4's ${var,,}.
 local function pdf_opener(command, description)
-    return {
-        help = description,
-        messages = {
-            { BashExecSilently0 = [[
+	return {
+		help = description,
+		messages = {
+			{
+				BashExecSilently0 = [[
                 case "${XPLR_FOCUS_PATH:?}" in
                     *.[pP][dD][fF])
             ]] .. pdf_command(command, false) .. [[
                         ;;
                 esac
-            ]] },
-        },
-    }
+            ]],
+			},
+		},
+	}
 end
 
 keys.Z = pdf_opener("zathura", "open PDF in Zathura")
@@ -717,9 +739,10 @@ keys.P = pdf_opener("pdfcraft", "open PDF in PdfCraft")
 
 -- Read NUL-delimited paths using Bash 3.2-compatible arrays and read.
 keys.R = {
-    help = "bulk rename",
-    messages = {
-        { BashExec0 = [===[
+	help = "bulk rename",
+	messages = {
+		{
+			BashExec0 = [===[
             files=()
             while IFS= read -r -d '' file; do
                 files+=("$file")
@@ -738,9 +761,10 @@ keys.R = {
                 command -v nvim >/dev/null 2>&1 || editor=vi
                 renamer --editor "$editor" "${files[@]}"
             fi
-        ]===] },
-        "ExplorePwd",
-    },
+        ]===],
+		},
+		"ExplorePwd",
+	},
 }
 
 xplr.fn.custom.binary_size = function(node)
@@ -853,6 +877,6 @@ xplr.config.modes.builtin.default.key_bindings.on_key["C"] = {
 }
 
 keys.x = {
-    help = "open with system default",
-    messages = { { BashExecSilently0 = native_open } },
+	help = "open with system default",
+	messages = { { BashExecSilently0 = native_open } },
 }
