@@ -1,7 +1,6 @@
 .backups/
 .install-*
 omniwm-config.d.luau
-.DS_Store
 
 # Automatically managed by OmniWM
 /shell/default/
