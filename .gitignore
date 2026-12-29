@@ -1,0 +1,28 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Editor configuration
+.vscode/
+.idea/
+.nvim/
+
+# Temporary and backup files
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+*.tmp
+
+# Logs
+*.log
+
+# Cache
+.cache/
+__pycache__/
+
+# Secrets
+.env
+.env.*
+!.env.example
