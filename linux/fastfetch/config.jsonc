@@ -1,0 +1,81 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+
+  "display": {
+    "key": {
+      "type": "both"
+    }
+  },
+
+  "modules": [
+    "title",
+    "separator",
+    {
+      "type": "os",
+      "keyIcon": ""
+    },
+    {
+      "type": "host",
+      "keyIcon": "󰌢",
+      "format": "MSI Crosshair 16 HX AI"
+    },
+    {
+      "type": "kernel",
+      "keyIcon": ""
+    },
+    {
+      "type": "uptime",
+      "keyIcon": ""
+    },
+    {
+      "type": "packages",
+      "keyIcon": ""
+    },
+    {
+      "type": "shell",
+      "keyIcon": "󰆍"
+    },
+    {
+      "type": "wm",
+      "keyIcon": "",
+      "key": "WM"
+    },
+    {
+      "type": "terminal",
+      "keyIcon": ""
+    },
+    {
+      "type": "cpu",
+      "keyIcon": "",
+      "format": "Intel Core Ultra 7 255HX"
+    },
+    {
+      "type": "cpuusage",
+      "keyIcon": ""
+    },
+    {
+      "type": "gpu",
+      "keyIcon": "󰢮",
+      "key": "GPU 1",
+      "hideType": "integrated",
+      "format": "NVIDIA GeForce RTX 5070"
+    },
+    {
+      "type": "gpu",
+      "keyIcon": "󰢮",
+      "key": "GPU 2",
+      "hideType": "discrete",
+      "format": "Intel Graphics"
+    },
+    {
+      "type": "memory",
+      "keyIcon": "󰍛"
+    },
+    {
+      "type": "disk",
+      "keyIcon": "",
+      "folders": "/",
+      "format": "{size-used} / {size-total} ({size-percentage})"
+    }
+  ]
+}
