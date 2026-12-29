@@ -16,7 +16,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(Programs.fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(Programs.menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
+-- hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(
 	mainMod .. " + F",
 	hl.dsp.window.fullscreen({
@@ -202,5 +202,51 @@ grim "$file" && wl-copy --type image/png < "$file"
 ]])
 )
 
+-- Manual keybindings
+hl.bind(mainMod .. " + H", hl.dsp.layout("preselect l"))
+hl.bind(mainMod .. " + J", hl.dsp.layout("preselect d"))
+hl.bind(mainMod .. " + K", hl.dsp.layout("preselect u"))
+hl.bind(mainMod .. " + L", hl.dsp.layout("preselect r"))
+
+hl.bind(
+	mainMod .. " + SHIFT + H",
+	hl.dsp.window.resize({
+		x = -20,
+		y = 0,
+		relative = true,
+	}),
+	{ repeating = true }
+)
+
+hl.bind(
+	mainMod .. " + SHIFT + J",
+	hl.dsp.window.resize({
+		x = 0,
+		y = 20,
+		relative = true,
+	}),
+	{ repeating = true }
+)
+
+hl.bind(
+	mainMod .. " + SHIFT + K",
+	hl.dsp.window.resize({
+		x = 0,
+		y = -20,
+		relative = true,
+	}),
+	{ repeating = true }
+)
+
+hl.bind(
+	mainMod .. " + SHIFT + L",
+	hl.dsp.window.resize({
+		x = 20,
+		y = 0,
+		relative = true,
+	}),
+	{ repeating = true }
+)
+
 -- Power off
-hl.bind("SUPER + ESCAPE", hl.dsp.global("quickshell:power"))
+hl.bind(mainMod .. " + ESCAPE", hl.dsp.global("quickshell:power"))
