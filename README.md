@@ -33,6 +33,7 @@ Platform-specific configurations are separated into `linux/` and `macos/`, while
 - xplr
 - Fastfetch
 - A Nerd Font (JetBrains Mono Nerd Font recommended)
+- Homebrew (macOS)
 
 ## Installation
 
