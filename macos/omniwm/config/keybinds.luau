@@ -469,11 +469,11 @@ local settings: OmniWMSettings = {
 
         -- Fullscreen modes
         {
-            binding = `{mainMod}+F`,
+            binding = `{mainMod}+Shift+F`,
             id = "toggleFullscreen", -- Toggle layout fullscreen
         },
         {
-            binding = "Unassigned",
+            binding = `{mainMod}+F`,
             id = "toggleNativeFullscreen", -- Toggle native macOS fullscreen
         },
 
