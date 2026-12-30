@@ -122,26 +122,26 @@ NetworkManager and Bluetooth services must be running
 for their respective applets to function.
 
 
-## Arch Linux Installation
+### Arch Linux
+
+Install the required dependencies:
 
 ```bash
-sudo pacman -S --needed quickshell papirus-icon-theme \
-    pipewire wireplumber networkmanager upower \
-    bluez bluez-utils brightnessctl hyprshutdown curl git
+sudo pacman -S --needed hyprland quickshell papirus-icon-theme \
+    pipewire wireplumber networkmanager upower bluez bluez-utils \
+    brightnessctl hyprshutdown curl
 ```
 
-Ensure `NetworkManager` and Bluetooth services are running
+Optional media controls:
+
+```bash
+sudo pacman -S --needed playerctl
+```
+
+Ensure NetworkManager and Bluetooth services are running
 if their respective applets are required.
 
-### Optional Dependencies
-
-- `playerctl` — multimedia keyboard shortcuts
-- `soloist-mpris` — MPRIS integration for Spotify Soloist
-
-Spotify-specific software is **not** required for media controls.
-Any compatible MPRIS media player can be used.
-
-## Taskbar Controls
+Configure Papirus as your system icon theme.
 
 | Input                          | Action                      |
 | ------------------------------ | --------------------------- |
