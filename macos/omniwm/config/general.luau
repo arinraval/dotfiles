@@ -1,4 +1,4 @@
---!strict
+-- general.luau
 
 --!strict
 

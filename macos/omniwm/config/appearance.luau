@@ -1,5 +1,4 @@
 -- appearance.luau
--- Edit how you want your window manager to look.
 
 --!strict
 

@@ -1,3 +1,5 @@
+-- input.luau
+
 --!strict
 
 local settings: OmniWMSettings = {

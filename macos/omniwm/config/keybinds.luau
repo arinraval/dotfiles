@@ -1,6 +1,8 @@
+-- keybinds.luau
+
 --!strict
 
- local string: mainMod = "Option" -- Main Modifier key
+ local mainMod: string = "Option" -- Main Modifier key
 
 local settings: OmniWMSettings = {
     -- "Unassigned" disables an action; "Default" restores local built-in bindings.
@@ -62,7 +64,7 @@ local settings: OmniWMSettings = {
             id = "toggleScratchpad.7", -- Toggle scratchpad 7
         },
         {
-            binding = ".stylua.tomlUnassigned",
+            binding = "Unassigned",
             id = "assignFocusedWindowToScratchpad.7", -- Assign focused window to scratchpad 7
         },
         {
@@ -628,10 +630,10 @@ local settings: OmniWMSettings = {
         -- Window and container size presets
         {
             binding = "Unassigned",
-            id = "Unassigned", -- Cycle to next size preset
+            id = "cycleSizeForward", -- Cycle to next size preset
         },
         {
-            binding = "Option+Comma",
+            binding = "Unassigned",
             id = "cycleSizeBackward", -- Cycle to previous size preset
         },
         {
@@ -1014,7 +1016,7 @@ local settings: OmniWMSettings = {
             id = "toggleFocusedWindowFloating", -- Toggle Focused Window Floating
         },
         {
-            binding = "Unassigned",
+            binding = `{mainMod}+C`,
             id = "closeFocusedWindow", -- Close Focused Window
         },
 
@@ -1060,11 +1062,11 @@ local settings: OmniWMSettings = {
             id = "toggleQuakeTerminal", -- Toggle the drop-down terminal
         },
         {
-            binding = "Hyper+L",
+            binding = "Unassigned",
             id = "toggleWorkspaceLayout", -- Toggle Workspace Layout
         },
         {
-            binding = "Hyper+O",
+            binding = `{mainMod}+O`,
             id = "toggleOverview", -- Toggle Overview
         },
         {

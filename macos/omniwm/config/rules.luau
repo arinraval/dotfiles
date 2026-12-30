@@ -1,3 +1,5 @@
+-- rules.luau
+
 --!strict
 
 local settings: OmniWMSettings = {

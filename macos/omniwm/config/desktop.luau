@@ -1,5 +1,4 @@
 -- desktop.luau
--- Change you want your desktop to act and look.
 
 --!strict
 
