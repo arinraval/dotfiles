@@ -32,15 +32,25 @@ The configuration requires a Hyprland version supporting the Lua configuration A
 | playerctl                 | Media playback controls                   |
 | grim, slurp, wl-clipboard | Screenshots and clipboard integration     |
 
-Arch Linux Installation
+### Arch Linux
+
+Install the required dependencies:
+
 ```bash
 sudo pacman -S --needed hyprland quickshell hyprpaper \
-    kitty xplr hyprlauncher hyprpolkitagent \
-    wireplumber brightnessctl playerctl \
-    grim slurp wl-clipboard
+    hyprlauncher hyprpolkitagent hyprshutdown kitty xplr \
+    wireplumber brightnessctl playerctl grim slurp \
+    wl-clipboard xdg-user-dirs bash
 ```
 
-Additional commands are referenced by the configuration: `hyprshutdown` (session exit with a fallback), `code` (configuration editing), `snappy-switcher` (autostart) and `nwg-dock-hyprland` (dock shortcut). Install these if you intend to use those integrations, or remove the corresponding startup entries or keybindings.
+Optional integrations:
+
+- `snappy-switcher` — Additional window switching
+- `nwg-dock-hyprland` — External dock
+- `code` — Configuration editing
+
+Remove the corresponding bindings or autostart entries
+if these optional integrations are not installed.
 
 1. Edit `hyprpaper.conf` to point to your own wallpaper and display.
 2. Adjust `config/input.lua` and `config/monitors.lua` if needed.
