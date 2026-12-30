@@ -13,23 +13,6 @@ A personal, modular Lua-based Hyprland configuration for Arch Linux, designed to
 - Region and full-screen screenshots with automatic file naming and clipboard copying.
 - Three-finger touchpad gestures for workspace switching.
 
-## Repository structure
-
-```text
-.
-├── config/
-│   ├── appearance.lua       # Styling, animations and layout
-│   ├── autostart.lua        # Startup applications and services
-│   ├── input.lua            # Keyboard, mouse and touchpad settings
-│   ├── keybinds.lua         # Keyboard and mouse shortcuts
-│   ├── monitors.lua         # Display configuration
-│   ├── programs.lua         # Default applications
-│   └── rules.lua            # Window rules
-├── hyprland.lua             # Main configuration entry point
-├── hyprpaper.conf           # Wallpaper settings
-├── .gitignore
-└── README.md
-```
 
 ## Dependencies
 
@@ -48,6 +31,12 @@ The configuration requires a Hyprland version supporting the Lua configuration A
 | brightnessctl             | Display brightness control                |
 | playerctl                 | Media playback controls                   |
 | grim, slurp, wl-clipboard | Screenshots and clipboard integration     |
+
+Arch Linux Installation
+```bash
+sudo pacman -S --needed hyprland quickshell hyprpaper kitty xplr hyprlauncher hyprpolkitagent \
+wireplumber brightnessctl playerctl grim slurp wl-clipboard hyprshutdown
+```
 
 Additional commands are referenced by the configuration: `hyprshutdown` (session exit with a fallback), `code` (configuration editing), `snappy-switcher` (autostart) and `nwg-dock-hyprland` (dock shortcut). Install these if you intend to use those integrations, or remove the corresponding startup entries or keybindings.
 
