@@ -141,30 +141,6 @@ if their respective applets are required.
 Spotify-specific software is **not** required for media controls.
 Any compatible MPRIS media player can be used.
 
-## Installation
-
-Back up any existing Quickshell configuration before proceeding.
-
-```bash
-git clone https://github.com/arinraval/quickshell-config.git \
-    ~/.config/quickshell
-```
-
-Launch Quickshell:
-
-```bash
-qs
-```
-
-Alternatively, run it as a detached process:
-
-```bash
-qs -d
-```
-
-To launch Quickshell automatically, add it to your Hyprland
-autostart configuration.
-
 ## Taskbar Controls
 
 | Input                          | Action                      |
