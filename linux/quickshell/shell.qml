@@ -23,6 +23,10 @@ ShellRoot {
         screen: bar.screen
         iconOverrides: tasks.iconOverrides
     }
+    WorkspaceOverview {
+        screen: bar.screen
+        iconOverrides: tasks.iconOverrides
+    } 
 
     PanelWindow {
         id: bar
