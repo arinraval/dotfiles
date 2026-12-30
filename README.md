@@ -27,6 +27,7 @@ Platform-specific configurations are separated into `linux/` and `macos/`, while
 
 ## Dependencies
 
+
 ### Arch Linux
 
 Install the dependencies for the Linux configuration:
@@ -88,6 +89,14 @@ dependencies, optional integrations and configuration instructions.
 - [Quickshell](linux/quickshell/)
 - [OmniWM](macos/omniwm/)
 - [xplr](shared/xplr/)
+=======
+- Git
+- Bash
+- Kitty
+- xplr
+- Fastfetch
+- A Nerd Font (JetBrains Mono Nerd Font recommended)
+- Homebrew (macOS)
 
 ## Installation
 

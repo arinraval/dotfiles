@@ -108,11 +108,21 @@ macOS Spotlight, vertical tabs, and other interfaces.
 - NetworkManager
 - UPower
 - BlueZ
+- BlueZ Utils
 - brightnessctl
 - hyprshutdown
 - curl
 
-On Arch Linux:
+### Optional
+
+- playerctl — Multimedia keyboard controls
+- soloist-mpris — Spotify Soloist MPRIS integration
+
+NetworkManager and Bluetooth services must be running
+for their respective applets to function.
+
+
+## Arch Linux Installation
 
 ```bash
 sudo pacman -S --needed quickshell papirus-icon-theme \
@@ -130,30 +140,6 @@ if their respective applets are required.
 
 Spotify-specific software is **not** required for media controls.
 Any compatible MPRIS media player can be used.
-
-## Installation
-
-Back up any existing Quickshell configuration before proceeding.
-
-```bash
-git clone https://github.com/arinraval/quickshell-config.git \
-    ~/.config/quickshell
-```
-
-Launch Quickshell:
-
-```bash
-qs
-```
-
-Alternatively, run it as a detached process:
-
-```bash
-qs -d
-```
-
-To launch Quickshell automatically, add it to your Hyprland
-autostart configuration.
 
 ## Taskbar Controls
 
