@@ -25,6 +25,15 @@ The macOS configurations are currently under development.
 
 Platform-specific configurations are separated into `linux/` and `macos/`, while portable configurations are stored in `shared/`.
 
+## Dependencies
+
+- Git
+- Bash
+- Kitty
+- xplr
+- Fastfetch
+- A Nerd Font (JetBrains Mono Nerd Font recommended)
+
 ## Installation
 
 Clone the repository:
