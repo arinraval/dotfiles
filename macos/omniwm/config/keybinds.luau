@@ -1,1025 +1,1078 @@
 --!strict
 
+ local string: mainMod = "Option" -- Main Modifier key
+
 local settings: OmniWMSettings = {
-    hotkeys = {
+    -- "Unassigned" disables an action; "Default" restores local built-in bindings.
+    -- Hyper expands to the modifier chord in general.luau.
+    
+       hotkeys = {
+
+        -- Scratchpads
         {
             binding = "Unassigned",
-            id = "toggleScratchpad.1",
+            id = "toggleScratchpad.1", -- Toggle scratchpad 1
         },
         {
             binding = "Unassigned",
-            id = "assignFocusedWindowToScratchpad.1",
+            id = "assignFocusedWindowToScratchpad.1", -- Assign focused window to scratchpad 1
         },
         {
             binding = "Unassigned",
-            id = "toggleScratchpad.2",
+            id = "toggleScratchpad.2", -- Toggle scratchpad 2
         },
         {
             binding = "Unassigned",
-            id = "assignFocusedWindowToScratchpad.2",
+            id = "assignFocusedWindowToScratchpad.2", -- Assign focused window to scratchpad 2
         },
         {
             binding = "Unassigned",
-            id = "toggleScratchpad.3",
+            id = "toggleScratchpad.3", -- Toggle scratchpad 3
         },
         {
             binding = "Unassigned",
-            id = "assignFocusedWindowToScratchpad.3",
+            id = "assignFocusedWindowToScratchpad.3", -- Assign focused window to scratchpad 3
         },
         {
             binding = "Unassigned",
-            id = "toggleScratchpad.4",
+            id = "toggleScratchpad.4", -- Toggle scratchpad 4
         },
         {
             binding = "Unassigned",
-            id = "assignFocusedWindowToScratchpad.4",
+            id = "assignFocusedWindowToScratchpad.4", -- Assign focused window to scratchpad 4
         },
         {
             binding = "Unassigned",
-            id = "toggleScratchpad.5",
+            id = "toggleScratchpad.5", -- Toggle scratchpad 5
         },
         {
             binding = "Unassigned",
-            id = "assignFocusedWindowToScratchpad.5",
+            id = "assignFocusedWindowToScratchpad.5", -- Assign focused window to scratchpad 5
         },
         {
             binding = "Unassigned",
-            id = "toggleScratchpad.6",
+            id = "toggleScratchpad.6", -- Toggle scratchpad 6
         },
         {
             binding = "Unassigned",
-            id = "assignFocusedWindowToScratchpad.6",
+            id = "assignFocusedWindowToScratchpad.6", -- Assign focused window to scratchpad 6
         },
         {
             binding = "Unassigned",
-            id = "toggleScratchpad.7",
+            id = "toggleScratchpad.7", -- Toggle scratchpad 7
         },
         {
-            binding = "Unassigned",
-            id = "assignFocusedWindowToScratchpad.7",
+            binding = ".stylua.tomlUnassigned",
+            id = "assignFocusedWindowToScratchpad.7", -- Assign focused window to scratchpad 7
         },
         {
             binding = "Unassigned",
-            id = "toggleScratchpad.8",
+            id = "toggleScratchpad.8", -- Toggle scratchpad 8
         },
         {
             binding = "Unassigned",
-            id = "assignFocusedWindowToScratchpad.8",
+            id = "assignFocusedWindowToScratchpad.8", -- Assign focused window to scratchpad 8
         },
         {
             binding = "Unassigned",
-            id = "toggleScratchpad.9",
+            id = "toggleScratchpad.9", -- Toggle scratchpad 9
         },
         {
             binding = "Unassigned",
-            id = "assignFocusedWindowToScratchpad.9",
+            id = "assignFocusedWindowToScratchpad.9", -- Assign focused window to scratchpad 9
         },
         {
             binding = "Unassigned",
-            id = "toggleScratchpad.10",
+            id = "toggleScratchpad.10", -- Toggle scratchpad 10
         },
         {
             binding = "Unassigned",
-            id = "assignFocusedWindowToScratchpad.10",
+            id = "assignFocusedWindowToScratchpad.10", -- Assign focused window to scratchpad 10
         },
+
+        -- Numbered workspaces (IDs start at zero)
         {
-            binding = "Option+1",
-            id = "switchWorkspace.0",
+            binding = `{mainMod}+1`,
+            id = "switchWorkspace.0", -- Switch to workspace 1
         },
         {
-            binding = "Option+Shift+1",
-            id = "moveToWorkspace.0",
+            binding = `{mainMod}+Shift+1`,
+            id = "moveToWorkspace.0", -- Send focused window to workspace 1
         },
         {
-            binding = "Option+2",
-            id = "switchWorkspace.1",
+            binding = `{mainMod}+2`,
+            id = "switchWorkspace.1", -- Switch to workspace 2
         },
         {
-            binding = "Option+Shift+2",
-            id = "moveToWorkspace.1",
+            binding = `{mainMod}+Shift+2`,
+            id = "moveToWorkspace.1", -- Send focused window to workspace 2
         },
         {
-            binding = "Option+3",
-            id = "switchWorkspace.2",
+            binding = `{mainMod}+3`,
+            id = "switchWorkspace.2", -- Switch to workspace 3
         },
         {
-            binding = "Option+Shift+3",
-            id = "moveToWorkspace.2",
+            binding = `{mainMod}+Shift+3`,
+            id = "moveToWorkspace.2", -- Send focused window to workspace 3
         },
         {
-            binding = "Option+4",
-            id = "switchWorkspace.3",
+            binding = `{mainMod}+4`,
+            id = "switchWorkspace.3", -- Switch to workspace 4
         },
         {
-            binding = "Option+Shift+4",
-            id = "moveToWorkspace.3",
+            binding = `{mainMod}+Shift+4`,
+            id = "moveToWorkspace.3", -- Send focused window to workspace 4
         },
         {
-            binding = "Option+5",
-            id = "switchWorkspace.4",
+            binding = `{mainMod}+5`,
+            id = "switchWorkspace.4", -- Switch to workspace 5
         },
         {
-            binding = "Hyper+5",
-            id = "moveToWorkspace.4",
+            binding = `{mainMod}+Shift+5`,
+            id = "moveToWorkspace.4", -- Send focused window to workspace 5
         },
         {
-            binding = "Option+6",
-            id = "switchWorkspace.5",
+            binding = `{mainMod}+6`,
+            id = "switchWorkspace.5", -- Switch to workspace 6
         },
         {
-            binding = "Hyper+6",
-            id = "moveToWorkspace.5",
+            binding = `{mainMod}+Shift+6`,
+            id = "moveToWorkspace.5", -- Send focused window to workspace 6
         },
         {
-            binding = "Option+7",
-            id = "switchWorkspace.6",
+            binding = `{mainMod}+7`,
+            id = "switchWorkspace.6", -- Switch to workspace 7
         },
         {
-            binding = "Hyper+7",
-            id = "moveToWorkspace.6",
+            binding = `{mainMod}+Shift+7`,
+            id = "moveToWorkspace.6", -- Send focused window to workspace 7
         },
         {
-            binding = "Option+8",
-            id = "switchWorkspace.7",
+            binding = `{mainMod}+8`,
+            id = "switchWorkspace.7", -- Switch to workspace 8
         },
         {
-            binding = "Hyper+8",
-            id = "moveToWorkspace.7",
+            binding = `{mainMod}+Shift+8`,
+            id = "moveToWorkspace.7", -- Send focused window to workspace 8
         },
         {
-            binding = "Option+9",
-            id = "switchWorkspace.8",
+            binding = `{mainMod}+9`,
+            id = "switchWorkspace.8", -- Switch to workspace 9
         },
         {
-            binding = "Hyper+9",
-            id = "moveToWorkspace.8",
+            binding = `{mainMod}+Shift+9`,
+            id = "moveToWorkspace.8", -- Send focused window to workspace 9
         },
+        -- Workspace slots (IDs start at one)
         {
             binding = "Unassigned",
-            id = "switchWorkspaceSlot.1",
+            id = "switchWorkspaceSlot.1", -- Switch to workspace slot 1
         },
         {
             binding = "Unassigned",
-            id = "moveToWorkspaceSlot.1",
+            id = "moveToWorkspaceSlot.1", -- Send focused window to workspace slot 1
         },
         {
             binding = "Unassigned",
-            id = "switchWorkspaceSlot.2",
+            id = "switchWorkspaceSlot.2", -- Switch to workspace slot 2
         },
         {
             binding = "Unassigned",
-            id = "moveToWorkspaceSlot.2",
+            id = "moveToWorkspaceSlot.2", -- Send focused window to workspace slot 2
         },
         {
             binding = "Unassigned",
-            id = "switchWorkspaceSlot.3",
+            id = "switchWorkspaceSlot.3", -- Switch to workspace slot 3
         },
         {
             binding = "Unassigned",
-            id = "moveToWorkspaceSlot.3",
+            id = "moveToWorkspaceSlot.3", -- Send focused window to workspace slot 3
         },
         {
             binding = "Unassigned",
-            id = "switchWorkspaceSlot.4",
+            id = "switchWorkspaceSlot.4", -- Switch to workspace slot 4
         },
         {
             binding = "Unassigned",
-            id = "moveToWorkspaceSlot.4",
+            id = "moveToWorkspaceSlot.4", -- Send focused window to workspace slot 4
         },
         {
             binding = "Unassigned",
-            id = "switchWorkspaceSlot.5",
+            id = "switchWorkspaceSlot.5", -- Switch to workspace slot 5
         },
         {
             binding = "Unassigned",
-            id = "moveToWorkspaceSlot.5",
+            id = "moveToWorkspaceSlot.5", -- Send focused window to workspace slot 5
         },
         {
             binding = "Unassigned",
-            id = "switchWorkspaceSlot.6",
+            id = "switchWorkspaceSlot.6", -- Switch to workspace slot 6
         },
         {
             binding = "Unassigned",
-            id = "moveToWorkspaceSlot.6",
+            id = "moveToWorkspaceSlot.6", -- Send focused window to workspace slot 6
         },
         {
             binding = "Unassigned",
-            id = "switchWorkspaceSlot.7",
+            id = "switchWorkspaceSlot.7", -- Switch to workspace slot 7
         },
         {
             binding = "Unassigned",
-            id = "moveToWorkspaceSlot.7",
+            id = "moveToWorkspaceSlot.7", -- Send focused window to workspace slot 7
         },
         {
             binding = "Unassigned",
-            id = "switchWorkspaceSlot.8",
+            id = "switchWorkspaceSlot.8", -- Switch to workspace slot 8
         },
         {
             binding = "Unassigned",
-            id = "moveToWorkspaceSlot.8",
+            id = "moveToWorkspaceSlot.8", -- Send focused window to workspace slot 8
         },
         {
             binding = "Unassigned",
-            id = "switchWorkspaceSlot.9",
+            id = "switchWorkspaceSlot.9", -- Switch to workspace slot 9
         },
         {
             binding = "Unassigned",
-            id = "moveToWorkspaceSlot.9",
+            id = "moveToWorkspaceSlot.9", -- Send focused window to workspace slot 9
         },
+
+        -- Workspace navigation
         {
-            binding = "Hyper+Tab",
-            id = "workspaceBackAndForth",
+            binding = `{mainMod}+Grave`,
+            id = "workspaceBackAndForth", -- Return to the previously active workspace
         },
         {
-            binding = "Unassigned",
-            id = "switchWorkspace.next",
+            binding = `{mainMod}+Right Arrow`,
+            id = "switchWorkspace.next", -- Switch Workspace: next
         },
         {
-            binding = "Unassigned",
-            id = "switchWorkspace.previous",
+            binding = `{mainMod}+Left Arrow`,
+            id = "switchWorkspace.previous", -- Switch Workspace: previous
         },
+
+        -- Directional window focus
         {
-            binding = "Option+H",
-            id = "focus.left",
+            binding = "Unassigned",
+            id = "focus.left", -- Focus: left
         },
         {
-            binding = "Option+J",
-            id = "focus.down",
+            binding = "Unassigned",
+            id = "focus.down", -- Focus: down
         },
         {
-            binding = "Option+K",
-            id = "focus.up",
+            binding = "Unassigned",
+            id = "focus.up", -- Focus: up
         },
         {
-            binding = "Option+L",
-            id = "focus.right",
+            binding = "Unassigned",
+            id = "focus.right", -- Focus: right
         },
         {
-            binding = "Option+Tab",
-            id = "focusPrevious",
+            binding = "Unassigned",
+            id = "focusPrevious", -- Focus the previously focused window
         },
         {
             binding = "Unassigned",
-            id = "focusDownOrLeft",
+            id = "focusDownOrLeft", -- Focus down or left, depending on layout
         },
         {
             binding = "Unassigned",
-            id = "focusUpOrRight",
+            id = "focusUpOrRight", -- Focus up or right, depending on layout
         },
         {
             binding = "Unassigned",
-            id = "focusWindowTop",
+            id = "focusWindowTop", -- Focus Window Top
         },
         {
             binding = "Unassigned",
-            id = "focusWindowBottom",
+            id = "focusWindowBottom", -- Focus Window Bottom
         },
         {
             binding = "Unassigned",
-            id = "focusWindowDownOrTop",
+            id = "focusWindowDownOrTop", -- Focus Window Down Or Top
         },
         {
             binding = "Unassigned",
-            id = "focusWindowUpOrBottom",
+            id = "focusWindowUpOrBottom", -- Focus Window Up Or Bottom
         },
         {
             binding = "Unassigned",
-            id = "focusWindowOrWorkspaceDown",
+            id = "focusWindowOrWorkspaceDown", -- Focus Window Or Workspace Down
         },
         {
             binding = "Unassigned",
-            id = "focusWindowOrWorkspaceUp",
+            id = "focusWindowOrWorkspaceUp", -- Focus Window Or Workspace Up
         },
+
+        -- Niri column alignment
         {
             binding = "Unassigned",
-            id = "alignColumn.left",
+            id = "alignColumn.left", -- Align Column: left
         },
         {
             binding = "Unassigned",
-            id = "alignColumn.center",
+            id = "alignColumn.center", -- Align Column: center
         },
         {
             binding = "Unassigned",
-            id = "alignColumn.right",
+            id = "alignColumn.right", -- Align Column: right
         },
         {
             binding = "Unassigned",
-            id = "centerVisibleColumns",
+            id = "centerVisibleColumns", -- Center Visible Columns
         },
+
+        -- Move windows and columns between workspaces
         {
-            binding = "Hyper+Up Arrow",
-            id = "moveWindowToWorkspaceUp",
+            binding = `{mainMod}+Shift+Left Arrow`,
+            id = "moveWindowToWorkspaceUp", -- Move window to previous workspace
         },
         {
-            binding = "Hyper+Down Arrow",
-            id = "moveWindowToWorkspaceDown",
-        },
+            binding = `{mainMod}+Shift + Right Arrow`,
+            id = "moveWindowToWorkspaceDown", -- Move window to next workspace
+        },      
         {
-            binding = "Hyper+Page Up",
-            id = "moveColumnToWorkspaceUp",
+            binding = "Unassigned",
+            id = "moveColumnToWorkspaceUp", -- Move Column To Workspace Up
         },
         {
-            binding = "Hyper+Page Down",
-            id = "moveColumnToWorkspaceDown",
+            binding = "Unassigned",
+            id = "moveColumnToWorkspaceDown", -- Move Column To Workspace Down
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToWorkspace.0",
+            id = "moveColumnToWorkspace.0", -- Send Niri column to workspace 1
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToWorkspace.1",
-        },
+            id = "moveColumnToWorkspace.1", -- Send Niri column to workspace 2
+        },  
         {
             binding = "Unassigned",
-            id = "moveColumnToWorkspace.2",
+            id = "moveColumnToWorkspace.2", -- Send Niri column to workspace 3
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToWorkspace.3",
+            id = "moveColumnToWorkspace.3", -- Send Niri column to workspace 4
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToWorkspace.4",
+            id = "moveColumnToWorkspace.4", -- Send Niri column to workspace 5
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToWorkspace.5",
+            id = "moveColumnToWorkspace.5", -- Send Niri column to workspace 6
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToWorkspace.6",
+            id = "moveColumnToWorkspace.6", -- Send Niri column to workspace 7
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToWorkspace.7",
+            id = "moveColumnToWorkspace.7", -- Send Niri column to workspace 8
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToWorkspace.8",
+            id = "moveColumnToWorkspace.8", -- Send Niri column to workspace 9
         },
+
+        -- Directional window movement
         {
-            binding = "Hyper+Left Arrow",
-            id = "move.left",
+            binding = `{mainMod}+Shift+H`,
+            id = "move.left", -- Move: left
         },
         {
-            binding = "Hyper+Down Arrow",
-            id = "move.down",
+            binding = `{mainMod}+Shift+J`,
+            id = "move.down", -- Move: down 
         },
         {
-            binding = "Hyper+Up Arrow",
-            id = "move.up",
+            binding = `{mainMod}+Shift+K`,
+            id = "move.up", -- Move: up 
         },
         {
-            binding = "Hyper+Right Arrow",
-            id = "move.right",
+            binding = `{mainMod}+Shift+L`,
+            id = "move.right", -- Move: right 
         },
         {
             binding = "Unassigned",
-            id = "moveWindowDown",
+            id = "moveWindowDown", -- Move Window Down
         },
         {
             binding = "Unassigned",
-            id = "moveWindowUp",
+            id = "moveWindowUp", -- Move Window Up
         },
         {
             binding = "Unassigned",
-            id = "moveWindowDownOrToWorkspaceDown",
+            id = "moveWindowDownOrToWorkspaceDown", -- Move Window Down Or To Workspace Down
         },
         {
             binding = "Unassigned",
-            id = "moveWindowUpOrToWorkspaceUp",
+            id = "moveWindowUpOrToWorkspaceUp", -- Move Window Up Or To Workspace Up
         },
         {
             binding = "Unassigned",
-            id = "consumeWindowIntoColumn",
+            id = "consumeWindowIntoColumn", -- Consume Window Into Column
         },
         {
             binding = "Unassigned",
-            id = "expelWindowFromColumn",
+            id = "expelWindowFromColumn", -- Expel Window From Column
         },
+
+        -- Monitor navigation and transfers
         {
-            binding = "Control+Command+Tab",
-            id = "focusMonitorNext",
+            binding = "Unassigned",
+            id = "focusMonitorNext", -- Focus Monitor Next
         },
         {
             binding = "Unassigned",
-            id = "focusMonitorPrevious",
+            id = "focusMonitorPrevious", -- Focus Monitor Previous
         },
         {
-            binding = "Control+Command+Grave",
-            id = "focusMonitorLast",
+            binding = "Unassigned",
+            id = "focusMonitorLast", -- Focus Monitor Last
         },
         {
             binding = "Unassigned",
-            id = "moveWorkspaceToMonitor.left",
+            id = "moveWorkspaceToMonitor.left", -- Move Workspace To Monitor: left
         },
         {
             binding = "Unassigned",
-            id = "moveWorkspaceToMonitor.right",
+            id = "moveWorkspaceToMonitor.right", -- Move Workspace To Monitor: right
         },
         {
             binding = "Unassigned",
-            id = "moveWorkspaceToMonitor.up",
+            id = "moveWorkspaceToMonitor.up", -- Move Workspace To Monitor: up
         },
         {
             binding = "Unassigned",
-            id = "moveWorkspaceToMonitor.down",
+            id = "moveWorkspaceToMonitor.down", -- Move Workspace To Monitor: down
         },
         {
             binding = "Unassigned",
-            id = "moveWindowToMonitor.left",
+            id = "moveWindowToMonitor.left", -- Move Window To Monitor: left
         },
         {
             binding = "Unassigned",
-            id = "moveWindowToMonitor.right",
+            id = "moveWindowToMonitor.right", -- Move Window To Monitor: right
         },
         {
             binding = "Unassigned",
-            id = "moveWindowToMonitor.up",
+            id = "moveWindowToMonitor.up", -- Move Window To Monitor: up
         },
         {
             binding = "Unassigned",
-            id = "moveWindowToMonitor.down",
+            id = "moveWindowToMonitor.down", -- Move Window To Monitor: down
         },
+
+        -- Fullscreen modes
         {
-            binding = "Option+Return",
-            id = "toggleFullscreen",
+            binding = `{mainMod}+F`,
+            id = "toggleFullscreen", -- Toggle layout fullscreen
         },
         {
             binding = "Unassigned",
-            id = "toggleNativeFullscreen",
+            id = "toggleNativeFullscreen", -- Toggle native macOS fullscreen
         },
+
+        -- Niri column movement and tabbing
         {
-            binding = "Hyper+Left Arrow",
-            id = "moveColumn.left",
+            binding = "Unassigned",
+            id = "moveColumn.left", -- Move Column: left 
         },
         {
-            binding = "Hyper+Right Arrow",
-            id = "moveColumn.right",
+            binding = "Unassigned",
+            id = "moveColumn.right", -- Move Column: right 
         },
         {
             binding = "Unassigned",
-            id = "moveColumn.up",
+            id = "moveColumn.up", -- Move Column: up
         },
         {
             binding = "Unassigned",
-            id = "moveColumn.down",
+            id = "moveColumn.down", -- Move Column: down
         },
         {
-            binding = "Hyper+Home",
-            id = "moveColumnToFirst",
+            binding = "Unassigned",
+            id = "moveColumnToFirst", -- Move Column To First 
         },
         {
-            binding = "Hyper+End",
-            id = "moveColumnToLast",
+            binding = "Unassigned",
+            id = "moveColumnToLast", -- Move Column To Last 
         },
         {
-            binding = "Option+T",
-            id = "toggleColumnTabbed",
+            binding = "Unassigned",
+            id = "toggleColumnTabbed", -- Toggle tabbed presentation
         },
+
+        -- Niri column and window selection
         {
-            binding = "Option+Home",
-            id = "focusColumnFirst",
+            binding = "Unassigned",
+            id = "focusColumnFirst", -- Focus Column First
         },
         {
-            binding = "Option+End",
-            id = "focusColumnLast",
+            binding = "Unassigned",
+            id = "focusColumnLast", -- Focus Column Last
         },
         {
-            binding = "Hyper+1",
-            id = "focusColumn.0",
+            binding = "Unassigned",
+            id = "focusColumn.0", -- Focus Niri column 1
         },
         {
-            binding = "Hyper+2",
-            id = "focusColumn.1",
+            binding = "Unassigned",
+            id = "focusColumn.1", -- Focus Niri column 2
         },
         {
-            binding = "Hyper+3",
-            id = "focusColumn.2",
+            binding = "Unassigned",
+            id = "focusColumn.2", -- Focus Niri column 3
         },
         {
-            binding = "Hyper+4",
-            id = "focusColumn.3",
+            binding = "Unassigned",
+            id = "focusColumn.3", -- Focus Niri column 4
         },
         {
-            binding = "Hyper+5",
-            id = "focusColumn.4",
+            binding = "Unassigned",
+            id = "focusColumn.4", -- Focus Niri column 5
         },
         {
-            binding = "Hyper+6",
-            id = "focusColumn.5",
+            binding = "Unassigned",
+            id = "focusColumn.5", -- Focus Niri column 6
         },
         {
-            binding = "Hyper+7",
-            id = "focusColumn.6",
+            binding = "Unassigned",
+            id = "focusColumn.6", -- Focus Niri column 7
         },
         {
-            binding = "Hyper+8",
-            id = "focusColumn.7",
+            binding = "Unassigned",
+            id = "focusColumn.7", -- Focus Niri column 8
         },
         {
-            binding = "Hyper+9",
-            id = "focusColumn.8",
+            binding = "Unassigned",
+            id = "focusColumn.8", -- Focus Niri column 9
         },
         {
             binding = "Unassigned",
-            id = "focusWindowInColumn.1",
+            id = "focusWindowInColumn.1", -- Focus window within Niri column 1
         },
         {
             binding = "Unassigned",
-            id = "focusWindowInColumn.2",
+            id = "focusWindowInColumn.2", -- Focus window within Niri column 2
         },
         {
             binding = "Unassigned",
-            id = "focusWindowInColumn.3",
+            id = "focusWindowInColumn.3", -- Focus window within Niri column 3
         },
         {
             binding = "Unassigned",
-            id = "focusWindowInColumn.4",
+            id = "focusWindowInColumn.4", -- Focus window within Niri column 4
         },
         {
             binding = "Unassigned",
-            id = "focusWindowInColumn.5",
+            id = "focusWindowInColumn.5", -- Focus window within Niri column 5
         },
         {
             binding = "Unassigned",
-            id = "focusWindowInColumn.6",
+            id = "focusWindowInColumn.6", -- Focus window within Niri column 6
         },
         {
             binding = "Unassigned",
-            id = "focusWindowInColumn.7",
+            id = "focusWindowInColumn.7", -- Focus window within Niri column 7
         },
         {
             binding = "Unassigned",
-            id = "focusWindowInColumn.8",
+            id = "focusWindowInColumn.8", -- Focus window within Niri column 8
         },
         {
             binding = "Unassigned",
-            id = "focusWindowInColumn.9",
+            id = "focusWindowInColumn.9", -- Focus window within Niri column 9
         },
+
+        -- Niri column ordering
         {
             binding = "Unassigned",
-            id = "moveColumnToIndex.1",
+            id = "moveColumnToIndex.1", -- Move Niri column to position 1
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToIndex.2",
+            id = "moveColumnToIndex.2", -- Move Niri column to position 2
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToIndex.3",
+            id = "moveColumnToIndex.3", -- Move Niri column to position 3
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToIndex.4",
+            id = "moveColumnToIndex.4", -- Move Niri column to position 4
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToIndex.5",
+            id = "moveColumnToIndex.5", -- Move Niri column to position 5
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToIndex.6",
+            id = "moveColumnToIndex.6", -- Move Niri column to position 6
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToIndex.7",
+            id = "moveColumnToIndex.7", -- Move Niri column to position 7
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToIndex.8",
+            id = "moveColumnToIndex.8", -- Move Niri column to position 8
         },
         {
             binding = "Unassigned",
-            id = "moveColumnToIndex.9",
+            id = "moveColumnToIndex.9", -- Move Niri column to position 9
         },
+
+        -- Window and container size presets
         {
-            binding = "Option+Period",
-            id = "cycleSizeForward",
+            binding = "Unassigned",
+            id = "Unassigned", -- Cycle to next size preset
         },
         {
             binding = "Option+Comma",
-            id = "cycleSizeBackward",
+            id = "cycleSizeBackward", -- Cycle to previous size preset
         },
         {
             binding = "Unassigned",
-            id = "cycleWindowPrimarySpanForward",
+            id = "cycleWindowPrimarySpanForward", -- Cycle Window Primary Span Forward
         },
         {
             binding = "Unassigned",
-            id = "cycleWindowPrimarySpanBackward",
+            id = "cycleWindowPrimarySpanBackward", -- Cycle Window Primary Span Backward
         },
         {
             binding = "Unassigned",
-            id = "cycleWindowSecondarySpanForward",
+            id = "cycleWindowSecondarySpanForward", -- Cycle Window Secondary Span Forward
         },
         {
             binding = "Unassigned",
-            id = "cycleWindowSecondarySpanBackward",
+            id = "cycleWindowSecondarySpanBackward", -- Cycle Window Secondary Span Backward
         },
+
+        -- Container sizing and balancing
         {
-            binding = "Hyper+F",
-            id = "toggleContainerFullPrimarySpan",
-        },
-        {
-            binding = "Hyper+F",
-            id = "expandContainerToAvailablePrimarySpan",
-        },
-        {
-            binding = "Hyper+R",
-            id = "resetWindowSecondarySpan",
-        },
-        {
-            binding = "Option+Minus",
-            id = "resizeContainerPrimarySpan.shrink",
-        },
-        {
-            binding = "Option+Equal",
-            id = "resizeContainerPrimarySpan.grow",
+            binding = "Unassigned",
+            id = "toggleContainerFullPrimarySpan", -- Toggle Container Full Primary Span
         },
         {
             binding = "Unassigned",
-            id = "resizeWindowPrimarySpan.shrink",
+            id = "expandContainerToAvailablePrimarySpan", -- Expand Container To Available Primary Span
         },
         {
             binding = "Unassigned",
-            id = "resizeWindowPrimarySpan.grow",
-        },
-        {
-            binding = "Hyper+Minus",
-            id = "resizeWindowSecondarySpan.shrink",
-        },
-        {
-            binding = "Hyper+Equal",
-            id = "resizeWindowSecondarySpan.grow",
-        },
-        {
-            binding = "Hyper+B",
-            id = "balanceSizes",
+            id = "resetWindowSecondarySpan", -- Reset Window Secondary Span
         },
         {
             binding = "Unassigned",
-            id = "moveToRoot",
+            id = "resizeContainerPrimarySpan.shrink", -- Resize Container Primary Span: shrink
         },
         {
             binding = "Unassigned",
-            id = "toggleSplit",
+            id = "resizeContainerPrimarySpan.grow", -- Resize Container Primary Span: grow
         },
         {
             binding = "Unassigned",
-            id = "swapSplit",
+            id = "resizeWindowPrimarySpan.shrink", -- Resize Window Primary Span: shrink
         },
         {
             binding = "Unassigned",
-            id = "setVisibleContainers.0",
+            id = "resizeWindowPrimarySpan.grow", -- Resize Window Primary Span: grow
         },
         {
             binding = "Unassigned",
-            id = "setVisibleContainers.1",
+            id = "resizeWindowSecondarySpan.shrink", -- Shrink window perpendicular to primary axis
         },
         {
             binding = "Unassigned",
-            id = "setVisibleContainers.2",
+            id = "resizeWindowSecondarySpan.grow", -- Grow window perpendicular to primary axis
         },
         {
             binding = "Unassigned",
-            id = "setVisibleContainers.3",
+            id = "balanceSizes", -- Balance sizes in the layout
+        },
+
+        -- Dwindle tree and split controls
+        {
+            binding = `{mainMod}+R`,
+            id = "moveToRoot", -- Move focused window to root of tiling tree
+        },
+        {
+            binding = `{mainMod}+S`,
+            id = "toggleSplit", -- Toggle horizontal/vertical split
+        },
+        {
+            binding = `{mainMod}+Shift+S`,
+            id = "swapSplit", -- Exchange the two branches of a split
+        }, 
+        {
+            binding = "Unassigned",
+            id = "setVisibleContainers.2", -- Set visible container preset 2
         },
         {
             binding = "Unassigned",
-            id = "setVisibleContainers.4",
+            id = "setVisibleContainers.3", -- Set visible container preset 3
         },
         {
             binding = "Unassigned",
-            id = "setVisibleContainers.5",
+            id = "setVisibleContainers.4", -- Set visible container preset 4
         },
         {
             binding = "Unassigned",
-            id = "setCenterFocusedColumn.never",
+            id = "setVisibleContainers.5", -- Set visible container preset 5
         },
         {
             binding = "Unassigned",
-            id = "setCenterFocusedColumn.always",
+            id = "setCenterFocusedColumn.never", -- Set Center Focused Column: never
         },
         {
             binding = "Unassigned",
-            id = "setCenterFocusedColumn.onOverflow",
+            id = "setCenterFocusedColumn.always", -- Set Center Focused Column: always
         },
         {
             binding = "Unassigned",
-            id = "resizeGrow.horizontal",
+            id = "setCenterFocusedColumn.onOverflow", -- Set Center Focused Column: on Overflow
+        },
+
+        -- Dwindle window resizing
+        {
+            binding = "Unassigned",
+            id = "resizeGrow.horizontal", -- Resize Grow: horizontal
         },
         {
             binding = "Unassigned",
-            id = "resizeGrow.vertical",
+            id = "resizeGrow.vertical", -- Resize Grow: vertical
         },
         {
             binding = "Unassigned",
-            id = "resizeShrink.horizontal",
+            id = "resizeShrink.horizontal", -- Resize Shrink: horizontal
         },
         {
             binding = "Unassigned",
-            id = "resizeShrink.vertical",
+            id = "resizeShrink.vertical", -- Resize Shrink: vertical
         },
         {
             binding = "Unassigned",
-            id = "resizeFocusedWindow.grow",
+            id = "resizeFocusedWindow.grow", -- Resize Focused Window: grow
         },
         {
             binding = "Unassigned",
-            id = "resizeFocusedWindow.shrink",
+            id = "resizeFocusedWindow.shrink", -- Resize Focused Window: shrink
+        },
+        {
+            binding = `{mainMod}+Control+H`,
+            id = "resizeInDirection.left", -- Resize towards left
+        },
+        {
+            binding = `{mainMod}+Control+J`,
+            id = "resizeInDirection.down", -- Resize towards bottom
+        },
+        {
+            binding = `{mainMod}+Control+K`,
+            id = "resizeInDirection.up", -- Resize towards top
+        },
+        {
+            binding = `{mainMod}+Control+L`,
+            id = "resizeInDirection.right", -- Resize towards right
+        },
+        -- Manual split direction for the next window
+        {
+            binding = `{mainMod}+H`,
+            id = "preselect.left", -- Preselect: left
+        },
+        {
+            binding = `{mainMod}+L`,
+            id = "preselect.right", -- Preselect: right
+        },
+        {
+            binding = `{mainMod}+K`,
+            id = "preselect.up", -- Preselect: up
+        },
+        {
+            binding = `{mainMod}+J`,
+            id = "preselect.down", -- Preselect: down
+        },
+        {
+            binding = `{mainMod}+0`,
+            id = "preselectClear", -- Clear the pending split direction
+        },
+
+        -- Audio and media controls
+        {
+            binding = "Unassigned",
+            id = "volumeUp", -- Volume Up
         },
         {
             binding = "Unassigned",
-            id = "resizeInDirection.left",
+            id = "volumeDown", -- Volume Down
         },
         {
             binding = "Unassigned",
-            id = "resizeInDirection.right",
+            id = "volumeMute", -- Volume Mute
         },
         {
             binding = "Unassigned",
-            id = "resizeInDirection.up",
+            id = "mediaPlayPause", -- Media Play Pause
         },
         {
             binding = "Unassigned",
-            id = "resizeInDirection.down",
+            id = "mediaNext", -- Media Next
         },
         {
             binding = "Unassigned",
-            id = "preselect.left",
+            id = "mediaPrevious", -- Media Previous
+        },
+
+        -- Keyboard modes and shortcut suspension
+        {
+            binding = "Unassigned",
+            id = "toggleShortcutPause", -- Toggle Shortcut Pause
         },
         {
             binding = "Unassigned",
-            id = "preselect.right",
+            id = "beginPrefix", -- Enter one-shot keyboard prefix mode
         },
         {
             binding = "Unassigned",
-            id = "preselect.up",
+            id = "toggleWindowMode", -- Toggle persistent window command mode
         },
         {
             binding = "Unassigned",
-            id = "preselect.down",
+            id = "exitKeyboardMode", -- Leave the active keyboard mode
+        },
+
+        -- Example shell app shortcuts
+        {
+            binding = "Unassigned",
+            id = "openShellApp.example", -- Open the example shell app
         },
         {
             binding = "Unassigned",
-            id = "preselectClear",
+            id = "newShellAppWindow.example", -- Open a new example shell app window
+        },
+
+        -- Layout undo and redo
+        {
+            binding = `{mainMod}+Z`,
+            id = "undo", -- Undo the last supported layout change
         },
         {
-            binding = "Unassigned",
-            id = "volumeUp",
+            binding = `{mainMod}+Shift+Z`,
+            id = "redo", -- Redo the last undone layout change
         },
+
+        -- Command palette local shortcuts
         {
-            binding = "Unassigned",
-            id = "volumeDown",
-        },
-        {
-            binding = "Unassigned",
-            id = "volumeMute",
-        },
-        {
-            binding = "Unassigned",
-            id = "mediaPlayPause",
-        },
-        {
-            binding = "Unassigned",
-            id = "mediaNext",
-        },
-        {
-            binding = "Unassigned",
-            id = "mediaPrevious",
-        },
-        {
-            binding = "Unassigned",
-            id = "toggleShortcutPause",
-        },
-        {
-            binding = "Unassigned",
-            id = "beginPrefix",
-        },
-        {
-            binding = "Unassigned",
-            id = "toggleWindowMode",
-        },
-        {
-            binding = "Unassigned",
-            id = "exitKeyboardMode",
-        },
-        {
-            binding = "Unassigned",
-            id = "openShellApp.example",
-        },
-        {
-            binding = "Unassigned",
-            id = "newShellAppWindow.example",
-        },
-        {
-            binding = "Option+Command+Z",
-            id = "undo",
-        },
-        {
-            binding = "Hyper+Z",
-            id = "redo",
+            binding = "Default",
+            id = "palette.mode.windows", -- Palette: mode: windows
         },
         {
             binding = "Default",
-            id = "palette.mode.windows",
+            id = "palette.mode.menu", -- Palette: mode: menu
         },
         {
             binding = "Default",
-            id = "palette.mode.menu",
+            id = "palette.mode.clipboard", -- Palette: mode: clipboard
         },
         {
             binding = "Default",
-            id = "palette.mode.clipboard",
+            id = "palette.mode.commands", -- Palette: mode: commands
         },
         {
             binding = "Default",
-            id = "palette.mode.commands",
+            id = "palette.mode.applications", -- Palette: mode: applications
         },
         {
             binding = "Default",
-            id = "palette.mode.applications",
+            id = "palette.mode.files", -- Palette: mode: files
         },
         {
             binding = "Default",
-            id = "palette.mode.files",
+            id = "palette.topHit.1", -- Activate palette top hit 1
         },
         {
             binding = "Default",
-            id = "palette.topHit.1",
+            id = "palette.topHit.2", -- Activate palette top hit 2
         },
         {
             binding = "Default",
-            id = "palette.topHit.2",
+            id = "palette.topHit.3", -- Activate palette top hit 3
         },
         {
             binding = "Default",
-            id = "palette.topHit.3",
+            id = "palette.nextGroup", -- Palette: next Group
         },
         {
             binding = "Default",
-            id = "palette.nextGroup",
+            id = "palette.previousGroup", -- Palette: previous Group
         },
         {
             binding = "Default",
-            id = "palette.previousGroup",
+            id = "palette.nextResult", -- Palette: next Result
         },
         {
             binding = "Default",
-            id = "palette.nextResult",
+            id = "palette.previousResult", -- Palette: previous Result
         },
         {
             binding = "Default",
-            id = "palette.previousResult",
+            id = "palette.togglePreview", -- Palette: toggle Preview
         },
         {
             binding = "Default",
-            id = "palette.togglePreview",
+            id = "palette.quickLook", -- Quick Look at the selected result
         },
         {
             binding = "Default",
-            id = "palette.quickLook",
+            id = "palette.reveal", -- Reveal the selected result
         },
         {
             binding = "Default",
-            id = "palette.reveal",
+            id = "palette.applicationActions", -- Show actions for the selected application
         },
         {
             binding = "Default",
-            id = "palette.applicationActions",
+            id = "palette.alternate", -- Run alternate palette action
         },
         {
             binding = "Default",
-            id = "palette.alternate",
+            id = "palette.setMark", -- Palette: set Mark
         },
         {
             binding = "Default",
-            id = "palette.setMark",
+            id = "palette.removeMark", -- Palette: remove Mark
+        },
+
+        -- Overview local shortcuts
+        {
+            binding = "Default",
+            id = "overview.nextDisplay", -- Overview: next Display
         },
         {
             binding = "Default",
-            id = "palette.removeMark",
+            id = "overview.previousDisplay", -- Overview: previous Display
         },
         {
             binding = "Default",
-            id = "overview.nextDisplay",
+            id = "overview.nextSelection", -- Overview: next Selection
         },
         {
             binding = "Default",
-            id = "overview.previousDisplay",
+            id = "overview.previousSelection", -- Overview: previous Selection
         },
         {
             binding = "Default",
-            id = "overview.nextSelection",
+            id = "overview.closeSelection", -- Close the selected window
         },
+
+        -- Global command palette shortcuts
         {
-            binding = "Default",
-            id = "overview.previousSelection",
-        },
-        {
-            binding = "Default",
-            id = "overview.closeSelection",
-        },
-        {
-            binding = "Hyper+Space",
-            id = "openCommandPalette",
+            binding = `{mainMod}+Space`,
+            id = "openCommandPalette", -- Open Command Palette
         },
         {
             binding = "Unassigned",
-            id = "openCommandPalette.windows",
+            id = "openCommandPalette.windows", -- Open Command Palette: windows
         },
         {
             binding = "Unassigned",
-            id = "openCommandPalette.menu",
+            id = "openCommandPalette.menu", -- Open Command Palette: menu
         },
         {
             binding = "Unassigned",
-            id = "openCommandPalette.clipboard",
+            id = "openCommandPalette.clipboard", -- Open Command Palette: clipboard
         },
         {
             binding = "Unassigned",
-            id = "openCommandPalette.commands",
+            id = "openCommandPalette.commands", -- Open Command Palette: commands
         },
         {
             binding = "Unassigned",
-            id = "openCommandPalette.applications",
+            id = "openCommandPalette.applications", -- Open Command Palette: applications
         },
         {
             binding = "Unassigned",
-            id = "openCommandPalette.files",
+            id = "openCommandPalette.files", -- Open Command Palette: files
+        },
+
+        -- Floating windows and window actions
+        {
+            binding = `{mainMod}+Shift+V`,
+            id = "raiseAllFloatingWindows", -- Raise All Floating Windows
         },
         {
-            binding = "Hyper+R",
-            id = "raiseAllFloatingWindows",
-        },
-        {
-            binding = "Unassigned",
-            id = "toggleFloatingFocus",
-        },
-        {
-            binding = "Unassigned",
-            id = "rescueOffscreenWindows",
-        },
-        {
-            binding = "Unassigned",
-            id = "toggleFocusedWindowFloating",
+            binding = `{mainMod}+Control+V`,
+            id = "toggleFloatingFocus", -- Toggle Floating Focus
         },
         {
             binding = "Unassigned",
-            id = "closeFocusedWindow",
+            id = "rescueOffscreenWindows", -- Bring off-screen windows back into view
         },
         {
-            binding = "Hyper+M",
-            id = "openMenuAnywhere",
-        },
-        {
-            binding = "Unassigned",
-            id = "openSettings",
+            binding = `{mainMod}+V`,
+            id = "toggleFocusedWindowFloating", -- Toggle Focused Window Floating
         },
         {
             binding = "Unassigned",
-            id = "openCommunity",
+            id = "closeFocusedWindow", -- Close Focused Window
+        },
+
+        -- Menus and utilities
+        {
+            binding = `{mainMod}+M`,
+            id = "openMenuAnywhere", -- Open the focused application menu
         },
         {
             binding = "Unassigned",
-            id = "setWindowMark",
+            id = "openSettings", -- Open Settings
         },
         {
             binding = "Unassigned",
-            id = "removeWindowMark",
+            id = "openCommunity", -- Open Community
+        },
+
+        -- Window marks and desktop tools
+        {
+            binding = "Unassigned",
+            id = "setWindowMark", -- Set Window Mark
         },
         {
             binding = "Unassigned",
-            id = "toggleInactiveDimming",
+            id = "removeWindowMark", -- Remove Window Mark
         },
         {
             binding = "Unassigned",
-            id = "toggleWorkspaceBarVisibility",
+            id = "toggleInactiveDimming", -- Toggle Inactive Dimming
+        },
+        {
+            binding = `{mainMod}+D`,
+            id = "toggleWorkspaceBarVisibility", -- Toggle Workspace Bar Visibility
         },
         {
             binding = "Unassigned",
-            id = "toggleHiddenBarPanel",
+            id = "toggleHiddenBarPanel", -- Toggle Hidden Bar Panel
         },
+
+        -- Quake terminal, layout and overview
         {
-            binding = "Option+Grave",
-            id = "toggleQuakeTerminal",
+            binding = `{mainMod}+Shift+Q`,
+            id = "toggleQuakeTerminal", -- Toggle the drop-down terminal
         },
         {
             binding = "Hyper+L",
-            id = "toggleWorkspaceLayout",
+            id = "toggleWorkspaceLayout", -- Toggle Workspace Layout
         },
         {
             binding = "Hyper+O",
-            id = "toggleOverview",
+            id = "toggleOverview", -- Toggle Overview
         },
         {
             binding = "Unassigned",
-            id = "toggleSystemStats",
+            id = "toggleSystemStats", -- Toggle system statistics
         },
     },
-    keyboardModes = {},
+    keyboardModes = {}, -- Use default keyboard mode settings
 }
 
 return settings
