@@ -44,7 +44,9 @@ The macOS configurations are currently under development.
 │       └── settings.luau
 ├── shared/
 │   ├── kitty/
-│   │   └── kitty.conf
+│   │   ├── kitty.conf
+|   |   ├── linux.conf
+|   |   └── macos.conf
 │   └── xplr/
 │       ├── convert.sh
 │       └── init.lua
