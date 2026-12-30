@@ -22,10 +22,47 @@ My personal cross-platform dotfiles for Arch Linux and macOS, designed to provid
 The macOS configurations are currently under development.
 
 ## Repository Structure
+```text
+.
+├── linux/
+│   ├── fastfetch/
+│   │   └── config.jsonc
+│   ├── hyprland/
+│   │   ├── config/
+│   │   ├── hyprland.lua
+│   │   └── hyprpaper.conf
+│   └── quickshell/
+│       ├── icons/
+│       ├── src/
+│       └── shell.qml
+├── macos/
+│   ├── fastfetch/
+│   └── omniwm/
+│       ├── config/
+│       ├── shell/
+│       ├── init.luau
+│       └── settings.luau
+├── shared/
+│   ├── kitty/
+│   │   └── kitty.conf
+│   └── xplr/
+│       ├── convert.sh
+│       └── init.lua
+├── preview/
+├── install.sh
+├── LICENSE
+└── README.md
+```
 
+- `linux/` — Linux-specific configurations.
+- `macos/` — macOS-specific configurations.
+- `shared/` — Configurations shared across both platforms.
+- `preview/` — Desktop previews.
+- `install.sh` — Platform-aware configuration installer.
 Platform-specific configurations are separated into `linux/` and `macos/`, while portable configurations are stored in `shared/`.
 
 ## Dependencies
+
 
 ### Arch Linux
 
@@ -88,6 +125,14 @@ dependencies, optional integrations and configuration instructions.
 - [Quickshell](linux/quickshell/)
 - [OmniWM](macos/omniwm/)
 - [xplr](shared/xplr/)
+=======
+- Git
+- Bash
+- Kitty
+- xplr
+- Fastfetch
+- A Nerd Font (JetBrains Mono Nerd Font recommended)
+- Homebrew (macOS)
 
 ## Installation
 

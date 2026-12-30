@@ -108,54 +108,40 @@ macOS Spotlight, vertical tabs, and other interfaces.
 - NetworkManager
 - UPower
 - BlueZ
+- BlueZ Utils
 - brightnessctl
 - hyprshutdown
 - curl
 
-On Arch Linux:
+### Optional
+
+- playerctl — Multimedia keyboard controls
+- soloist-mpris — Spotify Soloist MPRIS integration
+
+NetworkManager and Bluetooth services must be running
+for their respective applets to function.
+
+
+### Arch Linux
+
+Install the required dependencies:
 
 ```bash
-sudo pacman -S --needed quickshell papirus-icon-theme \
-    pipewire wireplumber networkmanager upower \
-    bluez bluez-utils brightnessctl hyprshutdown curl git
+sudo pacman -S --needed hyprland quickshell papirus-icon-theme \
+    pipewire wireplumber networkmanager upower bluez bluez-utils \
+    brightnessctl hyprshutdown curl
 ```
 
-Ensure `NetworkManager` and Bluetooth services are running
+Optional media controls:
+
+```bash
+sudo pacman -S --needed playerctl
+```
+
+Ensure NetworkManager and Bluetooth services are running
 if their respective applets are required.
 
-### Optional Dependencies
-
-- `playerctl` — multimedia keyboard shortcuts
-- `soloist-mpris` — MPRIS integration for Spotify Soloist
-
-Spotify-specific software is **not** required for media controls.
-Any compatible MPRIS media player can be used.
-
-## Installation
-
-Back up any existing Quickshell configuration before proceeding.
-
-```bash
-git clone https://github.com/arinraval/quickshell-config.git \
-    ~/.config/quickshell
-```
-
-Launch Quickshell:
-
-```bash
-qs
-```
-
-Alternatively, run it as a detached process:
-
-```bash
-qs -d
-```
-
-To launch Quickshell automatically, add it to your Hyprland
-autostart configuration.
-
-## Taskbar Controls
+Configure Papirus as your system icon theme.
 
 | Input                          | Action                      |
 | ------------------------------ | --------------------------- |

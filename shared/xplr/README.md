@@ -14,62 +14,89 @@ Personal Lua configuration (`init.lua`) for [xplr](https://github.com/sayanariji
   - Falls back to `xdg-open` for other file formats.
 - **Bulk Renaming:** integrates `renamer` with Neovim to batch-rename selected files (or all files in current directory).
 
-## Prerequisites
+## Dependencies
 
-- [xplr](https://xplr.deven/install) (`v1.0.1` compatible on Linux)
-- A [Nerd Font](https://nerdfonts.com) installed and active in your terminal emulator for file/directory icons
-- **Build tools:** `git`, `cargo`, `tar` / Rust toolchain
-- **External tools used for custom keybindings:**
-  - `nvim` (for editing text/config files and bulk renaming)
-  - `zathura` (default PDF viewer)
-  - `sioyek` (academic/research PDF viewer)
-  - `pdfcraft` (optional PDF opener via `Shift+P`)
-  - `renamer` (for bulk renaming via `Shift+R`)
-  - `xdg-open` (fallback system opener)
-  - `magickx` (Media file conversions via `Shift+C`)
-  - LibreOffice (Document conversions via `Shift+C`)
+- xplr
+- Bash
+- A Nerd Font
 
-## Installation
-### 1. Install `xplr`
-**Distro-universal (source-compiled)**
+### Optional
+
+- Neovim — Text file editing
+- ImageMagick — Image conversion
+- LibreOffice — Document conversion
+- renamer — Bulk file renaming
+
+### Linux-specific
+
+- xdg-utils — Opening files in default applications
+- GLib — Launching desktop entries
+- Zathura — PDF viewing
+- Sioyek — Academic PDF viewing
+
+### macOS-specific
+
+- Bash 4+ — Compatibility with modern Bash syntax
+
+Homebrew is recommended for installing additional
+utilities on macOS.
+
+### Arch Linux
+
+Install the required dependencies:
+
 ```bash
-git clone https://github.com/sayanarijit/xplr.git
-cd xplr
-cargo build --locked --release
-sudo cp target/release/xplr /usr/local/bin/
+sudo pacman -S --needed xplr bash xdg-utils glib2 \
+    coreutils util-linux
 ```
-**Distro-universal (prebuilt binary)**
+
+Optional utilities:
+
 ```bash
-wget https://github.com/sayanarijit/xplr/releases/latest/download/xplr-linux.tar.gz
-tar xzvf xplr-linux.tar.gz
-sudo mv xplr /usr/local/bin/
+sudo pacman -S --needed neovim imagemagick libreoffice-fresh
 ```
-**Via Cargo (Alternative Universal):**
+
+Recommended Nerd Font:
+
 ```bash
-cargo install --locked xplr
+sudo pacman -S --needed ttf-jetbrains-mono-nerd
 ```
 
-**Arch / Arch-based distros**
+### macOS
+
+Install [Homebrew](https://brew.sh/) if not already installed.
+
 ```bash
-sudo pacman -S xplr
-
+brew install xplr
 ```
-### 2. Clone this configuration
 
-1. **Back up your existing configuration** (if present):
-   ```bash
-   mv ~/.config/xplr ~/.config/xplr.bak
-   ```
+Optional utilities:
 
-2. **Clone this repository into `~/.config/xplr`:**
-   ```bash
-   git clone https://github.com/arinraval/xplr-config ~/.config/xplr
-   ```
+```bash
+brew install neovim imagemagick
+brew install --cask libreoffice
+```
 
-3. **Launch `xplr`:**
-   ```bash
-   xplr
-   ```
+Recommended Nerd Font:
+
+```bash
+brew install --cask font-jetbrains-mono-nerd-font
+```
+
+The configuration supports the Bash version included with macOS.
+
+### Additional Integrations
+
+The following utilities are optional:
+
+- Zathura — General PDF viewing
+- Sioyek — Academic PDF viewing
+- PdfCraft — Alternative PDF viewer
+- renamer — Bulk file renaming
+
+Any compatible Nerd Font can be used. Ensure it is configured
+as your terminal font.
+
 ## Keybindings
 | Key | Action |
 | --- | --- |
