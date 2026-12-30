@@ -16,60 +16,33 @@ Personal Lua configuration (`init.lua`) for [xplr](https://github.com/sayanariji
 
 ## Prerequisites
 
-- [xplr](https://xplr.deven/install) (`v1.0.1` compatible on Linux)
-- A [Nerd Font](https://nerdfonts.com) installed and active in your terminal emulator for file/directory icons
-- **Build tools:** `git`, `cargo`, `tar` / Rust toolchain
-- **External tools used for custom keybindings:**
-  - `nvim` (for editing text/config files and bulk renaming)
-  - `zathura` (default PDF viewer)
-  - `sioyek` (academic/research PDF viewer)
-  - `pdfcraft` (optional PDF opener via `Shift+P`)
-  - `renamer` (for bulk renaming via `Shift+R`)
-  - `xdg-open` (fallback system opener)
-  - `magickx` (Media file conversions via `Shift+C`)
-  - LibreOffice (Document conversions via `Shift+C`)
+## Dependencies
 
-## Installation
-### 1. Install `xplr`
-**Distro-universal (source-compiled)**
-```bash
-git clone https://github.com/sayanarijit/xplr.git
-cd xplr
-cargo build --locked --release
-sudo cp target/release/xplr /usr/local/bin/
-```
-**Distro-universal (prebuilt binary)**
-```bash
-wget https://github.com/sayanarijit/xplr/releases/latest/download/xplr-linux.tar.gz
-tar xzvf xplr-linux.tar.gz
-sudo mv xplr /usr/local/bin/
-```
-**Via Cargo (Alternative Universal):**
-```bash
-cargo install --locked xplr
-```
+- xplr
+- Bash
+- A Nerd Font
 
-**Arch / Arch-based distros**
-```bash
-sudo pacman -S xplr
+### Optional
 
-```
-### 2. Clone this configuration
+- Neovim — Text file editing
+- ImageMagick — Image conversion
+- LibreOffice — Document conversion
+- renamer — Bulk file renaming
 
-1. **Back up your existing configuration** (if present):
-   ```bash
-   mv ~/.config/xplr ~/.config/xplr.bak
-   ```
+### Linux-specific
 
-2. **Clone this repository into `~/.config/xplr`:**
-   ```bash
-   git clone https://github.com/arinraval/xplr-config ~/.config/xplr
-   ```
+- xdg-utils — Opening files in default applications
+- GLib — Launching desktop entries
+- Zathura — PDF viewing
+- Sioyek — Academic PDF viewing
 
-3. **Launch `xplr`:**
-   ```bash
-   xplr
-   ```
+### macOS-specific
+
+- Bash 4+ — Compatibility with modern Bash syntax
+
+Homebrew is recommended for installing additional
+utilities on macOS.
+
 ## Keybindings
 | Key | Action |
 | --- | --- |
