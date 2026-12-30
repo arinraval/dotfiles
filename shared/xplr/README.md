@@ -41,39 +41,61 @@ Personal Lua configuration (`init.lua`) for [xplr](https://github.com/sayanariji
 Homebrew is recommended for installing additional
 utilities on macOS.
 
-### Install dependencies
+### Arch Linux
 
-#### Arch Linux
-Required dependencies
+Install the required dependencies:
+
 ```bash
-sudo pacman -S --needed xplr bash xdg-utils glib2
+sudo pacman -S --needed xplr bash xdg-utils glib2 \
+    coreutils util-linux
 ```
-Optional dependencies
+
+Optional utilities:
+
 ```bash
 sudo pacman -S --needed neovim imagemagick libreoffice-fresh
 ```
-Recommended nerd font if you don't already have one (Set this as your terminal font)
+
+Recommended Nerd Font:
+
 ```bash
-sudo pacman -S ttf-jetbrains-mono-nerd
+sudo pacman -S --needed ttf-jetbrains-mono-nerd
 ```
 
-#### macOS
-Install [Homebrew](https://brew.sh/) if not installed yet.
+### macOS
 
-Required dependencies
-```sh
-brew install xplr bash
+Install [Homebrew](https://brew.sh/) if not already installed.
+
+```bash
+brew install xplr
 ```
-Optional dependencies
-```sh
+
+Optional utilities:
+
+```bash
 brew install neovim imagemagick
 brew install --cask libreoffice
 ```
 
-Recommended Nerd Font
-```sh
+Recommended Nerd Font:
+
+```bash
 brew install --cask font-jetbrains-mono-nerd-font
 ```
+
+The configuration supports the Bash version included with macOS.
+
+### Additional Integrations
+
+The following utilities are optional:
+
+- Zathura — General PDF viewing
+- Sioyek — Academic PDF viewing
+- PdfCraft — Alternative PDF viewer
+- renamer — Bulk file renaming
+
+Any compatible Nerd Font can be used. Ensure it is configured
+as your terminal font.
 
 ## Keybindings
 | Key | Action |
