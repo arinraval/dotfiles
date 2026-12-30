@@ -68,7 +68,7 @@ Platform-specific configurations are separated into `linux/` and `macos/`, while
 
 Install the dependencies for the Linux configuration:
 
-```bash
+```sh
 sudo pacman -S --needed git bash zsh \
     hyprland quickshell hyprpaper hyprlauncher hyprpolkitagent hyprshutdown \
     kitty xplr fastfetch papirus-icon-theme \
@@ -79,13 +79,13 @@ sudo pacman -S --needed git bash zsh \
 
 Optional utilities:
 
-```bash
+```sh
 sudo pacman -S --needed neovim imagemagick libreoffice-fresh
 ```
 
 Recommended Nerd Font:
 
-```bash
+```sh
 sudo pacman -S --needed ttf-jetbrains-mono-nerd
 ```
 
@@ -96,47 +96,25 @@ if their respective applets are required.
 
 Install [Homebrew](https://brew.sh/) if not already installed.
 
-```bash
+```sh
 brew install git xplr fastfetch
 brew install --cask omniwm kitty
 ```
 
 Optional utilities:
 
-```bash
+```sh
 brew install neovim imagemagick
 brew install --cask libreoffice
 ```
 
 Recommended Nerd Font:
 
-```bash
+```sh
 brew install --cask font-jetbrains-mono-nerd-font
 ```
 
 Grant OmniWM the required permissions when prompted.
-
-### Additional Dependencies
-
-See the individual configuration READMEs for additional
-dependencies, optional integrations and configuration instructions.
-
-- [Hyprland](linux/hyprland/)
-- [Quickshell](linux/quickshell/)
-- [OmniWM](macos/omniwm/)
-- [xplr](shared/xplr/)
-=======
-- Git
-- Bash
-- Kitty
-- xplr
-- Fastfetch
-- A Nerd Font (JetBrains Mono Nerd Font recommended)
-- Homebrew (macOS)
-
-## Installation
-
-Clone the repository:
 
 ```sh
 git clone https://github.com/arinraval/dotfiles.git ~/dotfiles
