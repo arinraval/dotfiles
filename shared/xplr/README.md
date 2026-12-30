@@ -14,8 +14,6 @@ Personal Lua configuration (`init.lua`) for [xplr](https://github.com/sayanariji
   - Falls back to `xdg-open` for other file formats.
 - **Bulk Renaming:** integrates `renamer` with Neovim to batch-rename selected files (or all files in current directory).
 
-## Prerequisites
-
 ## Dependencies
 
 - xplr
@@ -42,6 +40,40 @@ Personal Lua configuration (`init.lua`) for [xplr](https://github.com/sayanariji
 
 Homebrew is recommended for installing additional
 utilities on macOS.
+
+### Install dependencies
+
+#### Arch Linux
+Required dependencies
+```bash
+sudo pacman -S --needed xplr bash xdg-utils glib2
+```
+Optional dependencies
+```bash
+sudo pacman -S --needed neovim imagemagick libreoffice-fresh
+```
+Recommended nerd font if you don't already have one (Set this as your terminal font)
+```bash
+sudo pacman -S ttf-jetbrains-mono-nerd
+```
+
+#### macOS
+Install [Homebrew](https://brew.sh/) if not installed yet.
+
+Required dependencies
+```sh
+brew install xplr bash
+```
+Optional dependencies
+```sh
+brew install neovim imagemagick
+brew install --cask libreoffice
+```
+
+Recommended Nerd Font
+```sh
+brew install --cask font-jetbrains-mono-nerd-font
+```
 
 ## Keybindings
 | Key | Action |
