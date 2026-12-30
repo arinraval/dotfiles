@@ -76,6 +76,15 @@
       "keyIcon": "",
       "folders": "/",
       "format": "{size-used} / {size-total} ({size-percentage})"
+    },
+    {
+        "type": "battery",
+        "key": "Battery",
+        "format": "{capacity} ({status}{?time-formatted}: {time-hours}h {time-minutes}m{?})"
+    },
+    {
+        "type": "locale",
+        "keyIcon": "󰗊"
     }
   ]
 }
