@@ -1,83 +1,89 @@
+-- appearance.luau
+-- Edit how you want your window manager to look.
+
 --!strict
 
 local settings: OmniWMSettings = {
-    appTheming = {
-        custom = {},
-        ghostty = {
-            enabled = false,
-        },
-        kitty = {
-            enabled = false,
-        },
-        neovim = {
-            enabled = false,
-        },
-        terminalColors = "palette",
+  appearance = {
+    tabRailAppIcons = true,   -- Add app icons on top
+    tabRailMode = "reserved", -- Reserves space for the tab rails
+    tabRailPosition = "top",  -- Positions tab rails to the top
+  },
+
+  -- FOCUS BORDERS
+  borders = {
+    enabled = true,      -- Set to false to disable focus borders
+    aboveWindows = true, -- Draws the focus indicator above the window
+
+    color = {
+       -- Change to what you prefer
+       alpha = 1,
+       red = 0.085,
+       green = 1,
+       blue = 0.98,
     },
-    appearance = {
-        tabRailAppIcons = false,
-        tabRailMode = "reserved",
-        tabRailPosition = "left",
+
+    inactiveWindowDimming = {
+      enabled = false,    -- Set to true to enable inactive window dimming
+      direction = "dark", -- Make dimming "darker" or "lighter"
     },
-    borders = {
-        aboveWindows = false,
-        color = {
-            alpha = 1,
-            blue = 0.979300037944676,
-            green = 1,
-            red = 0.08458520228437894,
-        },
-        enabled = true,
-        inactiveWindowDimming = {
-            direction = "dark",
-            enabled = false,
-            strength = 0.05,
-        },
-        width = 5,
+
+    width = 2, -- Thickness of focus border
+  },
+  
+  -- WINDOW GAPS
+  gaps = {
+    fullscreenUsesOuterGaps = false, -- Ignore outer gaps in fullscreen
+    -- Set outer gap size
+    outer = {
+      bottom = 12,
+      left   = 12,
+      right  = 12,
+      top    = 12,
     },
-    gaps = {
-        fullscreenUsesOuterGaps = false,
-        outer = {
-            bottom = 0,
-            left = 0,
-            right = 0,
-            top = 0,
-        },
-        size = 16,
+    size = 6,
+  },
+  
+  -- WORKSPACE MANAGER
+  overview = {
+    enabled               = true,  -- Enable overview mode
+    invertScrollDirection = false, -- Reverse scrolling direction
+    matchFocusBorder      = true,  -- Match the active window border
+    mouseScrollSpeed      = 1,     -- Scroll speed multiplier
+
+    backdrop = {
+      alpha = 0.6, -- Overview baclground opacity
+      red   = 0.05,
+      green = 0.05,
+      blue  = 0.08,
     },
-    overview = {
-        backdrop = {
-            alpha = 0,
-            blue = 0.08,
-            green = 0.05,
-            red = 0.05,
-        },
-        enabled = true,
-        invertScrollDirection = false,
-        matchFocusBorder = true,
-        mouseScrollSpeed = 1,
-        windowBorders = {
-            hovered = {
-                alpha = 1,
-                blue = 1,
-                green = 0.6,
-                red = 0.4,
-            },
-            normal = {
-                alpha = 0.5,
-                blue = 0.35,
-                green = 0.3,
-                red = 0.3,
-            },
-            selected = {
-                alpha = 1,
-                blue = 0.4,
-                green = 0.8,
-                red = 0.3,
-            },
-        },
-        zoom = 1,
+    windowBorders = {
+      -- Border of the window under the cursor
+      hovered = {
+        red   = 0.35,
+        green = 0.65,
+        blue  = 1,
+        alpha = 1,
+      },
+
+      -- Border of inactive windows
+      normal = {
+        red   = 0.35,
+        green = 0.35,
+        blue  = 0.40,
+        alpha = 0.5,
+      },
+
+      -- Border of the selected window
+      selected = {
+        red   = 0.085,
+        green = 1,
+        blue  = 0.98,
+        alpha = 1,
+      },
     },
+  zoom = 1,
+  },
 }
 
 return settings
