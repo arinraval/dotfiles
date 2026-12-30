@@ -1,5 +1,7 @@
---!strict
+-- OmniWM Main File
+-- Please see config/ to change settings
 
+--!strict
 local general = require("./config/general")
 local appearance = require("./config/appearance")
 local layouts = require("./config/layouts")
