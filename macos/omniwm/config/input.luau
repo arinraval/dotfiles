@@ -1,0 +1,51 @@
+--!strict
+
+local settings: OmniWMSettings = {
+    focus = {
+        clickFocusWithoutScrolling = false,
+        crossesMonitorAtEdge = false,
+        edgeNavigationEnabled = true,
+        edgeNavigationInterval = 1.5,
+        followsMouse = false,
+        followsMouseOnlyFullyVisible = false,
+        followsWindowToMonitor = false,
+        lockModifier = "off",
+        moveCrossesMonitorAtEdge = false,
+        moveMouseToFocusedWindow = false,
+        parkingEdgeMasksEnabled = true,
+        raiseOnMouseFocus = false,
+    },
+    gestures = {
+        dwindleGroupDragAcrossDisplays = "group",
+        fingerCount = 3,
+        invertDirection = true,
+        mouseMoveModifier = "off",
+        mouseResizeModifier = "off",
+        mouseWheelSensitivity = 1,
+        overviewGestureEnabled = false,
+        overviewGestureFingerCount = 4,
+        scrollEnabled = true,
+        scrollModifierKey = "optionShift",
+        scrollSensitivity = 5,
+        trackpadScrollStyle = "snap",
+        windowGestureSensitivity = 1,
+        windowMoveEnabled = false,
+        windowMoveFingerCount = 4,
+        windowMoveSensitivity = 2,
+        windowResizeEnabled = false,
+        windowResizeFingerCount = 3,
+        workspaceSwipeAxis = "vertical",
+        workspaceSwipeEdgeBehavior = "cycle",
+        workspaceSwipeEnabled = false,
+        workspaceSwipeFingerCount = 3,
+        workspaceSwipeSensitivity = 1,
+    },
+    mouseWarp = {
+        constrainToArrangement = false,
+        crossingAlignment = "proportional",
+        enabled = true,
+        margin = 1,
+    },
+}
+
+return settings
