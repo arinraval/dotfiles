@@ -1,6 +1,6 @@
 # Hyprland Configuration
 
-A personal, modular Lua-based Hyprland configuration for Arch Linux, designed to work alongside a custom [Quickshell desktop shell](https://github.com/arinraval/quickshell-config). All compositor settings are managed directly through Lua files.
+A personal, modular Lua-based Hyprland configuration for Arch Linux, designed to work alongside a custom [Quickshell desktop shell](https://github.com/arinraval/dotfiles/tree/main/linux/quickshell). All compositor settings are managed directly through Lua files.
 
 ![Desktop](screenshots/preview.png)
 
@@ -50,32 +50,6 @@ The configuration requires a Hyprland version supporting the Lua configuration A
 | grim, slurp, wl-clipboard | Screenshots and clipboard integration     |
 
 Additional commands are referenced by the configuration: `hyprshutdown` (session exit with a fallback), `code` (configuration editing), `snappy-switcher` (autostart) and `nwg-dock-hyprland` (dock shortcut). Install these if you intend to use those integrations, or remove the corresponding startup entries or keybindings.
-
-The custom Quickshell configuration and wallpaper are not included in this repository. Quickshell shortcuts and IPC calls require a separate shell configuration implementing the matching interfaces.
-
-## Installation
-
-> Back up your existing Hyprland configuration before installing. This configuration is tailored to a personal Arch Linux setup.
-
-Install the required dependencies using your preferred package manager, then clone the repository.
-
-```bash
-git clone https://github.com/arinraval/hyprland-config.git
-cd hyprland-config
-```
-
-Back up the existing configuration and copy the required files:
-
-```bash
-mkdir -p ~/.config
-if [ -e ~/.config/hypr ]; then
-    mv ~/.config/hypr ~/.config/hypr.backup-$(date +%Y%m%d-%H%M%S)
-fi
-mkdir -p ~/.config/hypr
-cp -r config hyprland.lua hyprpaper.conf ~/.config/hypr/
-```
-
-Before starting or reloading Hyprland:
 
 1. Edit `hyprpaper.conf` to point to your own wallpaper and display.
 2. Adjust `config/input.lua` and `config/monitors.lua` if needed.
