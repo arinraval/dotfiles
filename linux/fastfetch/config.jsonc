@@ -90,6 +90,7 @@
     {
         "type": "locale",
         "keyIcon": "󰗊"
-    }
+    },
+    "break"
   ]
 }
