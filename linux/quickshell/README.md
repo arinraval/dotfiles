@@ -108,11 +108,21 @@ macOS Spotlight, vertical tabs, and other interfaces.
 - NetworkManager
 - UPower
 - BlueZ
+- BlueZ Utils
 - brightnessctl
 - hyprshutdown
 - curl
 
-On Arch Linux:
+### Optional
+
+- playerctl — Multimedia keyboard controls
+- soloist-mpris — Spotify Soloist MPRIS integration
+
+NetworkManager and Bluetooth services must be running
+for their respective applets to function.
+
+
+## Arch Linux Installation
 
 ```bash
 sudo pacman -S --needed quickshell papirus-icon-theme \
