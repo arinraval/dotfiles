@@ -34,8 +34,10 @@ The configuration requires a Hyprland version supporting the Lua configuration A
 
 Arch Linux Installation
 ```bash
-sudo pacman -S --needed hyprland quickshell hyprpaper kitty xplr hyprlauncher hyprpolkitagent \
-wireplumber brightnessctl playerctl grim slurp wl-clipboard hyprshutdown
+sudo pacman -S --needed hyprland quickshell hyprpaper \
+    kitty xplr hyprlauncher hyprpolkitagent \
+    wireplumber brightnessctl playerctl \
+    grim slurp wl-clipboard
 ```
 
 Additional commands are referenced by the configuration: `hyprshutdown` (session exit with a fallback), `code` (configuration editing), `snappy-switcher` (autostart) and `nwg-dock-hyprland` (dock shortcut). Install these if you intend to use those integrations, or remove the corresponding startup entries or keybindings.
