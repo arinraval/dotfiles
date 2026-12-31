@@ -41,7 +41,7 @@ local settings: OmniWMSettings = {
 
     workspaceBar = {
         -- General
-        enabled = false,
+        enabled = true,
         position = "left",           -- Screen edge
         fullWidth = true,            -- Span the entire usable edge
         fullWidthIgnoresDock = false,
