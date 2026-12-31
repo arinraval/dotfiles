@@ -26,3 +26,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+/macos/omniwm/shell/default/
+/macos/omniwm/shell/omniwm.d.luau
