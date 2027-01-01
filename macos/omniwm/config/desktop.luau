@@ -49,7 +49,7 @@ local settings: OmniWMSettings = {
         hideInNativeFullscreen = true,
 
         -- Geometry
-        height = 40,                 -- Width when positioned vertically
+        height = 48,                 -- Width when positioned vertically
         xOffset = 0,                 -- Horizontal offset
         yOffset = 0,                 -- Vertical offset
         windowLevel = "popup",       -- Stacking level
