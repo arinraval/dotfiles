@@ -1,15 +1,17 @@
+local Style = require("../lib/style")
+
 function render(ctx)
     return ui.stack{
-        w = 32,
-        h = 42,
+        w = Style.buttonSize,
+        h = Style.buttonSize + 10,
         align = "center",
 
         ui.stack{
-            w = 32,
-            h = 32,
-            radius = 16,
+            w = Style.buttonSize,
+            h = Style.buttonSize,
+            radius = Style.buttonSize / 2,
             align = "center",
-            hover = "#FFFFFF33",
+            hover = Style.hoverColor,
             cursor = "pointer",
             help = "Spotlight",
 
