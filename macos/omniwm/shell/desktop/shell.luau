@@ -2,13 +2,15 @@ return {
     theme = "mocha",
 
     workspaceBar = {
-        height = 40,
-        backgroundOpacity = 1.0,
-        barFill = "surface/0.75",
-        barBorder = "border/0.15",
-    },
+    height = 50,
+    backgroundOpacity = 1.0,
+    transparentBackground = false,
+    barFill = "surface/0",
+    barBorder = "border/0",
+},
 
-    leading = { "launcher" },
-    center = {},
-    trailing = {},
+barShader = {
+    source = "bar.metal",
+    fps = 0,
+},
 }
