@@ -14,3 +14,11 @@ omniwm.keymap.set(`{mainMod}+E`, function()
         "--args", "/bin/zsh", "-lc", "exec xplr",
     })
 end)
+
+omniwm.command("Open Spotlight", function()
+    omniwm.launch({
+        "/usr/bin/osascript",
+        "-e",
+        'tell application "System Events" to key code 49 using command down',
+    })
+end, { fromWidgets = true })
