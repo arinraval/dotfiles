@@ -1,13 +1,15 @@
 return {
+  -- Geometry
   barWidth = 40,
   buttonSize = 32,
   iconSize = 20,
 
-  hoverColor = "#FFFFFF33",
-  separatorColor = "#FFFFFF26",
+  -- Interaction
+  hoverColor = "#FFFFFF33", -- 20% opacity
 
-  separatorColor = "#FFFFFF26",
+  -- Separators
+  separatorColor = "#FFFFFF26", -- 15% opacity
   separatorWidth = 24,
   separatorHeight = 1,
-  separatorSpacing = 12,
+  separatorSpacing = 2,
 }
