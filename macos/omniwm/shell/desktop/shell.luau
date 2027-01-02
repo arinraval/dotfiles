@@ -2,6 +2,7 @@ return {
   theme = "mocha",
 
   workspaceBar = {
+    position = "left",
     height = 50,
     backgroundOpacity = 1.0,
     transparentBackground = false,
